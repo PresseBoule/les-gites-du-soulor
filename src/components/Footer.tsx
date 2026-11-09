@@ -286,9 +286,8 @@ export function Footer({ contact, social }: FooterProps = {}) {
                 <Heart className="w-4 h-4 text-[#c4a574] fill-[#c4a574]" />
                 <span><CmsText id="Footer-text-016" scope={[]}>{"par"}</CmsText></span>
                 <a 
-                  href="#" 
+                  href="https://pixelboost.fr/"
                   className="text-[#c4a574] hover:underline"
-                  onClick={(e) => e.preventDefault()}
                 ><CmsText id="Footer-text-017" scope={[]}>{"PixelBoost"}</CmsText></a>
               </div>
             </div>
