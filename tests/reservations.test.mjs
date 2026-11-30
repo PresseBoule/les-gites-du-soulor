@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {reservationHarness} from './reservation-harness.mjs';
-import {applyAction,active,dateKey} from '../src/lib/reservationModel.mjs';
+import {applyAction,active,dateKey,presentReservation} from '../src/lib/reservationModel.mjs';
 import {harness as cmsHarness} from './cms-harness.mjs';
 const stay={startDate:'2027-02-06',endDate:'2027-02-10',status:'pending',customerName:'Client fictif',customerEmail:'client@example.test'};
+test('the manager sees the declared gîte on a wellness reservation',()=>{
+  const named=presentReservation('wellness','booking:fixture',{date:'2027-02-07',hour:16,gite:'soum',clientName:'Client fictif'},'revision');
+  assert.equal(named.gite,'soum');
+  assert.match(named.resource,/Le Soum/);
+  const historical=presentReservation('wellness','booking:older',{date:'2027-02-07',hour:15},'revision');
+  assert.equal(historical.gite,null);
+});
 test('the revision returned after archive remains valid after PostgreSQL jsonb reorders keys',async()=>{
   const h=await reservationHarness();try{
     await h.seed('wellness','booking:roundtrip',{id:'roundtrip',date:'2027-02-07',hour:16,clientName:'Test',clientEmail:'test@example.test',status:'accepted'});

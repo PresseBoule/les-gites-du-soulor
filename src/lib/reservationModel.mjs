@@ -24,8 +24,8 @@ export function applyAction(record, action, now = new Date().toISOString(), kind
   return next;
 }
 export function presentReservation(kind, key, record, revision) {
-  const gite=kind==='gite'?key.split(':')[1]:null;
-  return {id:key,kind,source:'site',resource:kind==='gite'?GITE_NAMES[gite]||gite:'Bain nordique + sauna',gite,
+  const gite=kind==='gite'?key.split(':')[1]:Object.hasOwn(GITE_NAMES,record.gite)?record.gite:null;
+  return {id:key,kind,source:'site',resource:kind==='gite'?GITE_NAMES[gite]||gite:gite?`Bain nordique + sauna · ${GITE_NAMES[gite]}`:'Bain nordique + sauna',gite,
     name:typeof (record.customerName??record.clientName)==='string'?(record.customerName??record.clientName):'',
     email:typeof (record.customerEmail??record.clientEmail)==='string'?(record.customerEmail??record.clientEmail):'',
     phone:typeof record.customerPhone==='string'?record.customerPhone:'',startDate:dateKey(kind==='gite'?record.startDate:record.date),endDate:kind==='gite'?dateKey(record.endDate):null,
