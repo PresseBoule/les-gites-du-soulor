@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { fr } from "date-fns/locale";
 import emailjs from "@emailjs/browser";
 import { Calendar } from "../ui/calendar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
@@ -225,6 +226,7 @@ export function WellnessBookingCalendar() {
             <CardContent className="flex justify-center">
               <Calendar
                 mode="single"
+                locale={fr}
                 selected={selectedDate}
                 onSelect={handleDateChange}
                 disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
