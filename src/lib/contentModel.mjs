@@ -1,5 +1,6 @@
 import { pricingFromContent } from './pricing.mjs';
-export const CONTENT_KEYS = ['tarifs', 'gites', 'contact', 'social', 'hero', 'infoCards', 'wellness', 'navigation', 'texts', 'pages', 'images', 'fields', 'seasonPeriods'];
+import { validateBookingRules } from './bookingRules.mjs';
+export const CONTENT_KEYS = ['tarifs', 'gites', 'contact', 'social', 'hero', 'infoCards', 'wellness', 'navigation', 'texts', 'pages', 'images', 'fields', 'seasonPeriods', 'calendarTheme', 'bookingRules'];
 const forbidden = new Set(['__proto__', 'prototype', 'constructor']);
 export function getAtPath(object, path) {
   return path.split('.').reduce((value, key) => forbidden.has(key) ? undefined : value?.[key], object);
@@ -56,6 +57,8 @@ export function validateContent(content) {
   }
   visit(content);
   if (content.gites && (!Array.isArray(content.gites) || content.gites.some(item => !item || typeof item.nom !== 'string'))) throw new Error('Liste des gîtes invalide');
+  if (content.calendarTheme && (typeof content.calendarTheme !== 'object' || Array.isArray(content.calendarTheme) || Object.entries(content.calendarTheme).some(([key, value]) => !['background', 'surface', 'accent'].includes(key) || typeof value !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(value)))) throw new Error('Couleurs des calendriers invalides');
+  if (content.bookingRules) validateBookingRules(content.bookingRules);
   if (content.tarifs) {
     if (!Array.isArray(content.tarifs) || content.tarifs.length !== 3) throw new Error('Les trois formules tarifaires sont requises');
     for (const option of content.tarifs) {

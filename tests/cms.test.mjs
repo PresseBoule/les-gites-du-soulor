@@ -23,6 +23,15 @@ test('first publication, reload and next publication persist texts, photos and p
   assert.equal(h.state.rows.get('cms:published').previous[0].content.hero.titre,'Mon nouveau titre');
   assert.equal(JSON.stringify(loaded.data).includes('previous'), false);
 });
+test('calendar palette can be published while invalid colors are rejected',async()=>{
+  const h=harness(),token=await login(h),content=structuredClone(h.original);
+  content.calendarTheme={background:'#223344',surface:'#334455',accent:'#c4a574'};
+  const published=await h.request('/admin/content',{method:'PUT',token,body:{content,revision:null}});
+  assert.equal(published.status,200);
+  assert.deepEqual((await h.request('/content')).data.content.calendarTheme,content.calendarTheme);
+  content.calendarTheme.accent='url(https://example.test)';
+  assert.equal((await h.request('/admin/content',{method:'PUT',token,body:{content,revision:published.data.revision}})).status,400);
+});
 test('unauthenticated writes, forged session and legacy password-in-body cannot publish', async () => {
   const h = harness();
   for (const token of [undefined, 'forged']) assert.equal((await h.request('/admin/content', {method:'PUT',token,body:{password,content:h.original,revision:null}})).status,401);

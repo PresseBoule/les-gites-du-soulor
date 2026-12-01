@@ -58,17 +58,17 @@ export function BookingModal({
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[120] p-4">
-      <div className="relative bg-gradient-to-br from-[#3a4a5a] to-[#2d3843] rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div className="relative bg-gradient-to-br from-[var(--booking-surface)] to-[var(--booking-background)] rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
         {/* Bordure dorée décorative */}
-        <div className="absolute inset-0 border-4 border-[#c4a574]/40 rounded-xl pointer-events-none"></div>
-        <div className="absolute inset-1 border border-[#c4a574]/20 rounded-xl pointer-events-none"></div>
+        <div className="absolute inset-0 border-4 border-[var(--booking-accent)]/40 rounded-xl pointer-events-none"></div>
+        <div className="absolute inset-1 border border-[var(--booking-accent)]/20 rounded-xl pointer-events-none"></div>
 
         <div className="relative">
-          <div className="sticky top-0 bg-gradient-to-r from-[#3a4a5a] to-[#2d3843] border-b border-[#c4a574]/30 p-8 flex justify-between items-center rounded-t-xl">
-            <h2 className="text-[#c4a574] tracking-[0.2em] uppercase text-lg font-light">Envoyer une demande</h2>
+          <div className="sticky top-0 bg-gradient-to-r from-[var(--booking-surface)] to-[var(--booking-background)] border-b border-[var(--booking-accent)]/30 p-8 flex justify-between items-center rounded-t-xl">
+            <h2 className="text-[var(--booking-accent)] tracking-[0.2em] uppercase text-lg font-light">Envoyer une demande</h2>
             <button
               onClick={onClose}
-              className="text-[#c4a574] hover:text-[#d4b584] transition-all hover:scale-110 duration-300"
+              className="text-[var(--booking-accent)] hover:text-[var(--booking-accent)] transition-all hover:scale-110 duration-300"
             >
               <X size={24} />
             </button>
@@ -76,52 +76,52 @@ export function BookingModal({
 
           <div className="p-8 space-y-6">
             {/* Détails de la réservation */}
-            <div className="relative bg-[#2d3843]/40 border-2 border-[#c4a574]/30 rounded-lg p-6 space-y-4">
-              <div className="flex items-center gap-3 border-b border-[#c4a574]/20 pb-3">
-                <Calendar size={20} className="text-[#c4a574]" />
-                <span className="uppercase tracking-[0.15em] text-[#c4a574] font-light">Détails du séjour</span>
+            <div className="relative bg-[var(--booking-background)]/40 border-2 border-[var(--booking-accent)]/30 rounded-lg p-6 space-y-4">
+              <div className="flex items-center gap-3 border-b border-[var(--booking-accent)]/20 pb-3">
+                <Calendar size={20} className="text-[var(--booking-accent)]" />
+                <span className="uppercase tracking-[0.15em] text-[var(--booking-accent)] font-light">Détails du séjour</span>
               </div>
 
               <div className="space-y-3 text-[#e8e8e8]">
-                <div className="flex justify-between items-center bg-[#3a4a5a]/30 p-3 rounded-lg">
-                  <span className="text-[#c4a574]/70 font-light">Gîte</span>
+                <div className="flex justify-between items-center bg-[var(--booking-surface)]/30 p-3 rounded-lg">
+                  <span className="text-[var(--booking-accent)]/70 font-light">Gîte</span>
                   <span className="capitalize font-light">{gite}</span>
                 </div>
-                <div className="flex justify-between items-center bg-[#3a4a5a]/30 p-3 rounded-lg">
-                  <span className="text-[#c4a574]/70 font-light">Arrivée</span>
+                <div className="flex justify-between items-center bg-[var(--booking-surface)]/30 p-3 rounded-lg">
+                  <span className="text-[var(--booking-accent)]/70 font-light">Arrivée</span>
                   <span className="font-light">{formatDate(startDate)}</span>
                 </div>
-                <div className="flex justify-between items-center bg-[#3a4a5a]/30 p-3 rounded-lg">
-                  <span className="text-[#c4a574]/70 font-light">Départ</span>
+                <div className="flex justify-between items-center bg-[var(--booking-surface)]/30 p-3 rounded-lg">
+                  <span className="text-[var(--booking-accent)]/70 font-light">Départ</span>
                   <span className="font-light">{formatDate(endDate)}</span>
                 </div>
-                <div className="flex justify-between items-center bg-[#3a4a5a]/30 p-3 rounded-lg">
-                  <span className="text-[#c4a574]/70 font-light">Durée</span>
+                <div className="flex justify-between items-center bg-[var(--booking-surface)]/30 p-3 rounded-lg">
+                  <span className="text-[var(--booking-accent)]/70 font-light">Durée</span>
                   <span className="font-light">{nights} nuit{nights > 1 ? 's' : ''}</span>
                 </div>
-                <div className="flex justify-between items-center bg-[#3a4a5a]/30 p-3 rounded-lg">
-                  <span className="text-[#c4a574]/70 font-light">Saison</span>
+                <div className="flex justify-between items-center bg-[var(--booking-surface)]/30 p-3 rounded-lg">
+                  <span className="text-[var(--booking-accent)]/70 font-light">Saison</span>
                   <span className="capitalize font-light">{season}</span>
                 </div>
               </div>
             </div>
 
             {/* Tarification */}
-            <div className="relative bg-[#2d3843]/40 border-2 border-[#c4a574]/30 rounded-lg p-6 space-y-4">
-              <div className="flex items-center gap-3 border-b border-[#c4a574]/20 pb-3">
-                <Euro size={20} className="text-[#c4a574]" />
-                <span className="uppercase tracking-[0.15em] text-[#c4a574] font-light">Tarification</span>
+            <div className="relative bg-[var(--booking-background)]/40 border-2 border-[var(--booking-accent)]/30 rounded-lg p-6 space-y-4">
+              <div className="flex items-center gap-3 border-b border-[var(--booking-accent)]/20 pb-3">
+                <Euro size={20} className="text-[var(--booking-accent)]" />
+                <span className="uppercase tracking-[0.15em] text-[var(--booking-accent)] font-light">Tarification</span>
               </div>
 
               <div className="space-y-3 text-[#e8e8e8]">
                 {breakdown.map((item, index) => (
-                  <div key={index} className="flex justify-between text-sm font-light bg-[#3a4a5a]/30 p-3 rounded-lg">
+                  <div key={index} className="flex justify-between text-sm font-light bg-[var(--booking-surface)]/30 p-3 rounded-lg">
                     <span className="text-[#d0d0d0]">{item}</span>
                   </div>
                 ))}
-                <div className="border-t-2 border-[#c4a574]/30 pt-4 mt-4 flex justify-between items-center text-lg">
-                  <span className="text-[#c4a574] font-light tracking-wider">Total</span>
-                  <span className="text-[#c4a574] font-normal text-xl">{price}€</span>
+                <div className="border-t-2 border-[var(--booking-accent)]/30 pt-4 mt-4 flex justify-between items-center text-lg">
+                  <span className="text-[var(--booking-accent)] font-light tracking-wider">Total</span>
+                  <span className="text-[var(--booking-accent)] font-normal text-xl">{price}€</span>
                 </div>
               </div>
             </div>
@@ -129,7 +129,7 @@ export function BookingModal({
             {/* Formulaire client */}
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-[#c4a574] font-light tracking-wide">
+                <Label htmlFor="name" className="text-[var(--booking-accent)] font-light tracking-wide">
                   <div className="flex items-center gap-2">
                     <User size={16} />
                     Nom complet *
@@ -140,13 +140,13 @@ export function BookingModal({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   required
-                  className="bg-[#2d3843]/50 border-2 border-[#c4a574]/40 text-[#e8e8e8] focus:border-[#c4a574] placeholder:text-[#a0a0a0] rounded-lg py-3 font-light"
+                  className="bg-[var(--booking-background)]/50 border-2 border-[var(--booking-accent)]/40 text-[#e8e8e8] focus:border-[var(--booking-accent)] placeholder:text-[#a0a0a0] rounded-lg py-3 font-light"
                   placeholder="Jean Dupont"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-[#c4a574] font-light tracking-wide">
+                <Label htmlFor="email" className="text-[var(--booking-accent)] font-light tracking-wide">
                   <div className="flex items-center gap-2">
                     <Mail size={16} />
                     Email *
@@ -158,13 +158,13 @@ export function BookingModal({
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
                   required
-                  className="bg-[#2d3843]/50 border-2 border-[#c4a574]/40 text-[#e8e8e8] focus:border-[#c4a574] placeholder:text-[#a0a0a0] rounded-lg py-3 font-light"
+                  className="bg-[var(--booking-background)]/50 border-2 border-[var(--booking-accent)]/40 text-[#e8e8e8] focus:border-[var(--booking-accent)] placeholder:text-[#a0a0a0] rounded-lg py-3 font-light"
                   placeholder="jean.dupont@example.com"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="phone" className="text-[#c4a574] font-light tracking-wide">
+                <Label htmlFor="phone" className="text-[var(--booking-accent)] font-light tracking-wide">
                   <div className="flex items-center gap-2">
                     <Phone size={16} />
                     Téléphone *
@@ -176,7 +176,7 @@ export function BookingModal({
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   required
-                  className="bg-[#2d3843]/50 border-2 border-[#c4a574]/40 text-[#e8e8e8] focus:border-[#c4a574] placeholder:text-[#a0a0a0] rounded-lg py-3 font-light"
+                  className="bg-[var(--booking-background)]/50 border-2 border-[var(--booking-accent)]/40 text-[#e8e8e8] focus:border-[var(--booking-accent)] placeholder:text-[#a0a0a0] rounded-lg py-3 font-light"
                   placeholder="06 12 34 56 78"
                 />
               </div>
@@ -185,13 +185,13 @@ export function BookingModal({
                 <Button
                   type="button"
                   onClick={onClose}
-                  className="flex-1 bg-[#2d3843] text-[#e8e8e8] hover:bg-[#3a4a5a] border-2 border-[#c4a574]/40 py-3 rounded-lg transition-all duration-300 uppercase tracking-[0.15em] text-sm font-light"
+                  className="flex-1 bg-[var(--booking-background)] text-[#e8e8e8] hover:bg-[var(--booking-surface)] border-2 border-[var(--booking-accent)]/40 py-3 rounded-lg transition-all duration-300 uppercase tracking-[0.15em] text-sm font-light"
                 >
                   Annuler
                 </Button>
                 <Button
                   type="submit"
-                  className="flex-1 bg-gradient-to-r from-[#c4a574] to-[#a08960] text-white hover:from-[#d4b584] hover:to-[#c4a574] py-3 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 uppercase tracking-[0.15em] text-sm font-light hover:scale-[1.02]"
+                  className="flex-1 bg-gradient-to-r from-[var(--booking-accent)] to-[var(--booking-accent)] text-white hover:from-[var(--booking-accent)] hover:to-[var(--booking-accent)] py-3 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 uppercase tracking-[0.15em] text-sm font-light hover:scale-[1.02]"
                 >
                   Envoyer la demande
                 </Button>

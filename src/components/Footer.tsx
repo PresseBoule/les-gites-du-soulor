@@ -1,12 +1,13 @@
 import { CmsText } from './admin/CmsFields';
 import { motion, AnimatePresence } from 'motion/react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { MapPin, Phone, Mail, Instagram, Mountain, Heart, Lock, Eye, EyeOff, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LegalModal } from './LegalModal';
 import { TikTokIcon } from './TikTokIcon';
 import { EditableText } from './admin/EditableText';
 import { useAdmin } from '../contexts/AdminContext';
+import { OPEN_BOOKING_ADMIN } from './booking/BookingAdminAccess';
 
 interface FooterProps {
   contact?: {
@@ -28,6 +29,23 @@ export function Footer({ contact, social }: FooterProps = {}) {
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
+  const [openReservationsAfterLogin, setOpenReservationsAfterLogin] = useState(false);
+  useEffect(() => {
+    const open = () => {
+      if (!isAdminMode) {
+        setOpenReservationsAfterLogin(true);
+        setShowAdminModal(true);
+      }
+    };
+    window.addEventListener(OPEN_BOOKING_ADMIN, open);
+    return () => window.removeEventListener(OPEN_BOOKING_ADMIN, open);
+  }, [isAdminMode]);
+  useEffect(() => {
+    if (isAdminMode && openReservationsAfterLogin) {
+      setOpenReservationsAfterLogin(false);
+      window.dispatchEvent(new Event(OPEN_BOOKING_ADMIN));
+    }
+  }, [isAdminMode, openReservationsAfterLogin]);
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
