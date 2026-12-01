@@ -260,9 +260,7 @@ export function WellnessSection() {
           className="text-center"
         >
           <motion.a
-            href="https://reservation-gitedusoulor-bain-sauna.netlify.app/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/reservation/bien-etre"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="inline-flex items-center gap-3 px-10 py-5 rounded-full bg-gradient-to-r from-[#c4a574] to-[#b89560] text-white shadow-2xl shadow-[#c4a574]/40 hover:from-[#b89560] hover:to-[#c4a574] transition-all duration-300 group"

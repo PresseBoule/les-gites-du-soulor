@@ -246,9 +246,7 @@ export function Footer({ contact, social }: FooterProps = {}) {
                 </li>
                 <li>
                   <a
-                    href="https://gite-soulor-reservation.netlify.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/reservation/gites"
                     className="text-white/60 hover:text-[#c4a574] transition-colors flex items-center gap-2 group"
                   >
                     <span className="w-1 h-1 rounded-full bg-white/40 group-hover:bg-[#c4a574] transition-colors" /><CmsText id="Footer-text-013" scope={[]}>{"Réservation"}</CmsText></a>

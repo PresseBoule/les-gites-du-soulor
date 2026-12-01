@@ -158,6 +158,12 @@ export function GitesPage() {
         </div>
       </section>
 
+      <div className="container mx-auto px-4 text-center py-4">
+        <Link to="/reservation/gites" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#c4a574] to-[#b89560] text-white font-semibold shadow-lg hover:from-[#b89560] hover:to-[#c4a574] transition-all">
+          <Home size={20} /> Voir les disponibilités des gîtes
+        </Link>
+      </div>
+
       {/* Introduction */}
       <section className="py-8 relative">
         <div className="container mx-auto px-4">
@@ -485,13 +491,13 @@ export function GitesPage() {
                 className="text-white/70 leading-relaxed mb-6"
                 multiline
               />
-              <a href="https://gite-soulor-reservation.netlify.app/" target="_blank" rel="noopener noreferrer">
+              <Link to="/reservation/gites">
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="px-8 py-4 rounded-full bg-gradient-to-r from-[#c4a574] to-[#d4b584] text-white font-semibold hover:from-[#d4b584] hover:to-[#c4a574] transition-all shadow-lg"
                 ><CmsText id="GitesPage-text-016" scope={[]}>{"Réserver maintenant"}</CmsText></motion.button>
-              </a>
+              </Link>
             </div>
           </motion.div>
         </div>

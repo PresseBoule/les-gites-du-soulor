@@ -252,9 +252,7 @@ export function GiteBainNordiquePage() {
                     className="mb-4"
                   >
                     <Link
-                      to="https://gite-soulor-reservation.netlify.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      to="/reservation/gites/le-soum"
                       className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#c4a574] to-[#b89560] text-white rounded-full font-medium hover:shadow-lg hover:shadow-[#c4a574]/30 transition-all duration-300"
                     >
                       <Calendar className="w-5 h-5" /><CmsText id="GiteBainNordiquePage-text-152" scope={[]}>{"Réserver votre gîte avec bain nordique"}</CmsText></Link>
@@ -265,9 +263,7 @@ export function GiteBainNordiquePage() {
                     whileTap={{ scale: 0.95 }}
                   >
                     <Link
-                      to="https://reservation-gitedusoulor-bain-sauna.netlify.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      to="/reservation/bien-etre"
                       className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white rounded-full font-medium hover:bg-white/20 transition-all duration-300 border border-white/20"
                     >
                       <Flame className="w-5 h-5" /><CmsText id="GiteBainNordiquePage-text-153" scope={[]}>{"Réserver un créneau bain nordique"}</CmsText></Link>

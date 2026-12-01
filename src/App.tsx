@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { FloatingElements } from './components/FloatingElements';
 import { Navigation } from './components/Navigation';
@@ -19,6 +19,8 @@ import { GiteValAzunPage } from './pages/GiteValAzunPage';
 import { GiteBainNordiquePage } from './pages/GiteBainNordiquePage';
 import { GiteProximiteLourdesPage } from './pages/GiteProximiteLourdesPage';
 import { AgentWidget } from './components/AgentWidget';
+import { GiteReservationPage } from './pages/GiteReservationPage';
+import { WellnessReservationPage } from './pages/WellnessReservationPage';
 
 export default function App() {
   return (
@@ -33,6 +35,8 @@ export default function App() {
 }
 
 function AppContent() {
+  const { pathname } = useLocation();
+  const isBookingPage = pathname.startsWith('/reservation/');
   const { content: loadedContent, loading: contentLoading } = useAdmin();
   const [scrollY, setScrollY] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
@@ -82,6 +86,8 @@ function AppContent() {
           <Route path="/tarifs" element={<TarifsPage />} />
           <Route path="/gites" element={<GitesPage />} />
           <Route path="/gites/:slug" element={<GitePage />} />
+          <Route path="/reservation/gites/:slug?" element={<GiteReservationPage />} />
+          <Route path="/reservation/bien-etre" element={<WellnessReservationPage />} />
           <Route path="/bien-etre" element={<BienEtrePage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/gite-arrens-marsous" element={<GiteArrensMarsousPage />} />
@@ -94,7 +100,7 @@ function AppContent() {
         <Footer contact={loadedContent.contact} social={loadedContent.social} />
 
         {/* Assistant conversationnel */}
-        <AgentWidget />
+        {!isBookingPage && <AgentWidget />}
 
         {/* Cookie Banner */}
         <CookieBanner />

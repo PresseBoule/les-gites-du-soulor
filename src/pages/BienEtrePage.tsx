@@ -6,6 +6,7 @@ import { EditableImage } from '../components/admin/EditableImage';
 import { useAdmin } from '../contexts/AdminContext';
 import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { WELLNESS_RESERVATION_PATH } from '../lib/booking/giteRoutes.mjs';
 
 export function BienEtrePage() {
   const { content } = useAdmin();
@@ -182,6 +183,9 @@ export function BienEtrePage() {
                 as="p"
                 className="text-white/70 text-xl max-w-2xl mx-auto"
               />
+              <a href={WELLNESS_RESERVATION_PATH} className="inline-flex items-center gap-2 mt-8 px-8 py-4 bg-gradient-to-r from-[#c4a574] to-[#a08960] text-white rounded-full font-medium hover:shadow-lg hover:shadow-[#c4a574]/30 transition-all">
+                <Calendar className="w-5 h-5" /> <CmsText id="BienEtrePage-text-002" scope={[]}>{"Réserver Sauna & Bain Nordique"}</CmsText>
+              </a>
             </motion.div>
 
             {/* Image Hero */}
@@ -234,27 +238,6 @@ export function BienEtrePage() {
                   <span><CmsText id="BienEtrePage-text-001" scope={[]}>{"Sauna et Bain Nordique : réservation par tranche d'1h"}</CmsText></span>
                 </p>
               </div>
-            </motion.div>
-
-            {/* Bouton Réserver en haut */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-center mb-12"
-            >
-              <motion.a
-                href="https://reservation-gitedusoulor-bain-sauna.netlify.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#c4a574] to-[#a08960] text-white rounded-full hover:shadow-lg hover:shadow-[#c4a574]/30 transition-all duration-300"
-              >
-                <Calendar className="w-5 h-5" />
-                <span><CmsText id="BienEtrePage-text-002" scope={[]}>{"Réserver Sauna & Bain Nordique"}</CmsText></span>
-              </motion.a>
             </motion.div>
 
             <div className="space-y-12 max-w-6xl mx-auto">
@@ -654,9 +637,7 @@ export function BienEtrePage() {
                 
                 {/* Bouton Réserver en bas */}
                 <motion.a
-                  href="https://reservation-gitedusoulor-bain-sauna.netlify.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={WELLNESS_RESERVATION_PATH}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#c4a574] to-[#a08960] text-white rounded-full hover:shadow-lg hover:shadow-[#c4a574]/30 transition-all duration-300"
