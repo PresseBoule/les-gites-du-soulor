@@ -13,8 +13,10 @@ export function calculatePrice(startDate: Date, endDate: Date, config?: any) {
   if (!quote) throw new Error('Tarifs non configurés pour toutes les nuits du séjour');
   return quote;
 }
-export function validateBooking(startDate: Date, endDate: Date, config?: any): {valid: boolean; error?: string} {
-  if (!calculateServerPrice(dateKey(startDate), dateKey(endDate), config)) return { valid: false, error: 'Dates invalides ou tarifs non configurés pour toutes les nuits (366 nuits maximum)' };
+export function validateBooking(startDate: Date, endDate: Date, config?: any, rules = {minNights:1,maxNights:366}): {valid: boolean; error?: string} {
+  const nights=(Date.parse(dateKey(endDate)) - Date.parse(dateKey(startDate))) / 86400000;
+  if (!Number.isInteger(nights) || nights < rules.minNights || nights > rules.maxNights) return { valid:false, error:`Séjour de ${rules.minNights} à ${rules.maxNights} nuit(s) requis.` };
+  if (!calculateServerPrice(dateKey(startDate), dateKey(endDate), config)) return { valid: false, error: 'Dates invalides ou tarifs non configurés pour toutes les nuits' };
   return { valid: true };
 }
 export function getSeasonColor(season: Season | null): string {

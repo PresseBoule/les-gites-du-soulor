@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { useAdmin } from '../../contexts/AdminContext';
+import { OPEN_BOOKING_ADMIN } from '../booking/BookingAdminAccess';
 const ContentManager = lazy(() => import('./ContentManager').then(module => ({ default: module.ContentManager })));
 const ReservationManager = lazy(() => import('./ReservationManager').then(module => ({ default: module.ReservationManager })));
 import './admin.css';
@@ -8,6 +9,12 @@ export function AdminToolbar() {
   const [message, setMessage] = useState(''), [error, setError] = useState(''), [panel, setPanel] = useState(false), [preview, setPreview] = useState(false);
   const toolbar = useRef<HTMLDivElement>(null);
   const [reservations, setReservations] = useState(false);
+  useEffect(() => {
+    if (!isAdminMode) return;
+    const open = () => setReservations(true);
+    window.addEventListener(OPEN_BOOKING_ADMIN, open);
+    return () => window.removeEventListener(OPEN_BOOKING_ADMIN, open);
+  }, [isAdminMode]);
   useEffect(() => { if (hasUnsavedChanges) { setMessage(''); setError(''); } }, [hasUnsavedChanges]);
   useEffect(() => {
     if (!isAdminMode || !toolbar.current) return;
