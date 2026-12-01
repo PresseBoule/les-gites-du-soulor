@@ -474,9 +474,7 @@ export function GitesSection({ gites }: GitesProps = {}) {
           className="mt-16 text-center"
         >
           <motion.a
-            href="https://gite-soulor-reservation.netlify.app/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/reservation/gites"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="inline-block px-8 py-4 rounded-full bg-gradient-to-r from-[#c4a574] to-[#b89560] text-white font-medium shadow-xl shadow-[#c4a574]/30 hover:from-[#b89560] hover:to-[#c4a574] transition-all duration-300"

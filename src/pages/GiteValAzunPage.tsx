@@ -251,9 +251,7 @@ export function GiteValAzunPage() {
                     whileTap={{ scale: 0.95 }}
                   >
                     <Link
-                      to="https://gite-soulor-reservation.netlify.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      to="/reservation/gites"
                       className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#c4a574] to-[#b89560] text-white rounded-full font-medium hover:shadow-lg hover:shadow-[#c4a574]/30 transition-all duration-300"
                     >
                       <Calendar className="w-5 h-5" /><CmsText id="GiteValAzunPage-text-127" scope={[]}>{"Réserver votre gîte dans le Val d'Azun"}</CmsText></Link>

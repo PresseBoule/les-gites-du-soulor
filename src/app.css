@@ -1,4 +1,13 @@
 @import "tailwindcss";
 @import "./styles/globals.css";
 
+.dark.soulor-booking-dark {
+  --primary: #c4a574;
+  --primary-foreground: #1a252f;
+  --accent: #c4a57433;
+  --accent-foreground: #ffffff;
+  --foreground: #ffffff;
+  --muted-foreground: #d1d5db;
+}
+
 @source "./**/*.{ts,tsx}";

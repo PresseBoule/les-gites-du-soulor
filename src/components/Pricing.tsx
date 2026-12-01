@@ -234,9 +234,7 @@ export function Pricing({ tarifs }: PricingProps = {}) {
 
                       {/* CTA Button */}
                       <motion.a
-                        href="https://gite-soulor-reservation.netlify.app/"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="/reservation/gites"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         className="block w-full mt-8 py-3 rounded-xl bg-gradient-to-r from-[#c4a574] to-[#b89560] text-white font-medium hover:from-[#b89560] hover:to-[#c4a574] transition-all duration-300 shadow-lg shadow-[#c4a574]/20 text-center"

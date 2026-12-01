@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog';
+import { giteReservationPath } from '../lib/booking/giteRoutes.mjs';
 
 const gitesData = {
   'le-suyen': {
@@ -234,6 +235,14 @@ export function GitePage() {
           />
         </motion.div>
 
+        {!gite.inConstruction && (
+          <div className="text-center mb-12">
+            <Link to={giteReservationPath(slug)} className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#c4a574] to-[#b89560] text-white font-medium shadow-lg hover:from-[#b89560] hover:to-[#c4a574] transition-all">
+              Réserver {gite.nom}
+            </Link>
+          </div>
+        )}
+
         {isAdminMode && <button className="cms-gallery-button" onClick={() => setEditingGallery(true)}>Gérer toutes les photos de ce gîte</button>}
         {editingGallery && <ImageCodeEditor isOpen onClose={() => setEditingGallery(false)} onSave={urls => updateContent(`gites.${giteIndex}.gallery`, urls)} initialUrls={gite.gallery} title={`Galerie de ${gite.nom}`} />}
         {/* Main Image */}
@@ -346,9 +355,7 @@ export function GitePage() {
             className="text-center"
           >
             <motion.a
-              href="https://gite-soulor-reservation.netlify.app/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={giteReservationPath(slug)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="inline-block px-8 py-4 rounded-full bg-gradient-to-r from-[#c4a574] to-[#b89560] text-white font-medium shadow-xl shadow-[#c4a574]/30 hover:from-[#b89560] hover:to-[#c4a574] transition-all duration-300"
