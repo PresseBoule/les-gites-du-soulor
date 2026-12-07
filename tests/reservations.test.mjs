@@ -1,9 +1,52 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {reservationHarness} from './reservation-harness.mjs';
-import {applyAction,active,dateKey,presentReservation} from '../src/lib/reservationModel.mjs';
+import {applyAction,active,dateKey,presentReservation,adminReservationRecord} from '../src/lib/reservationModel.mjs';
 import {harness as cmsHarness} from './cms-harness.mjs';
+import {DEFAULT_BOOKING_RULES} from '../src/lib/bookingRules.mjs';
 const stay={startDate:'2027-02-06',endDate:'2027-02-10',status:'pending',customerName:'Client fictif',customerEmail:'client@example.test'};
+test('admin creation and date edits protect existing reservations and Airbnb blocks',async()=>{
+  const h=await reservationHarness();try{
+    assert.equal((await h.request('',{method:'POST',auth:false,body:{kind:'gite',gite:'soum',startDate:'2027-02-06',endDate:'2027-02-08',manualBlock:true}})).status,401);
+    const body={kind:'gite',gite:'soum',startDate:'2027-02-06',endDate:'2027-02-08',manualBlock:true};
+    const created=await h.request('',{method:'POST',body});assert.equal(created.status,201);assert.equal(created.data.reservation.manualBlock,true);
+    assert.equal((await h.request('',{method:'POST',body:{...body,manualBlock:false,customerName:'Client'}})).status,409);
+    const row=created.data.reservation;
+    const moved=await h.request('/gite/'+encodeURIComponent(row.id),{method:'POST',body:{action:'edit',revision:row.revision,changes:{startDate:'2027-02-09',endDate:'2027-02-11'}}});
+    assert.equal(moved.status,200);assert.equal(moved.data.reservation.startDate,'2027-02-09');
+    assert.equal((await h.request('/gite/'+encodeURIComponent(row.id),{method:'POST',body:{action:'edit',revision:row.revision,changes:{startDate:'2027-02-12',endDate:'2027-02-14'}}})).status,409);
+    h.state.blocks=[{startDate:'2027-02-12',endDate:'2027-02-13'}];
+    assert.equal((await h.request('/gite/'+encodeURIComponent(row.id),{method:'POST',body:{action:'edit',revision:moved.data.reservation.revision,changes:{startDate:'2027-02-12',endDate:'2027-02-14'}}})).status,409);
+    assert.equal((await h.request()).data.reservations.find(item=>item.id===row.id).startDate,'2027-02-09');
+  }finally{await h.pg.close();}
+});
+test('admin wellness slots enforce the daily gîte limit and cannot overwrite a slot',async()=>{
+  const h=await reservationHarness();try{
+    const base={kind:'wellness',date:'2027-02-07',gite:'soum',clientName:'Client',clientEmail:'client@example.test'};
+    for (const hour of [12,13,14]) assert.equal((await h.request('',{method:'POST',body:{...base,hour}})).status,400);
+    assert.equal((await h.request('',{method:'POST',body:{...base,hour:15}})).status,201);
+    assert.equal((await h.request('',{method:'POST',body:{...base,hour:16}})).status,201);
+    assert.equal((await h.request('',{method:'POST',body:{...base,hour:17}})).status,409);
+    assert.equal((await h.request('',{method:'POST',body:{...base,hour:15,gite:'tech'}})).status,409);
+    assert.equal((await h.request('',{method:'POST',body:{kind:'wellness',date:'2027-02-07',hour:17,manualBlock:true}})).status,201);
+    assert.equal((await h.request()).data.reservations.filter(item=>item.kind==='wellness').length,3);
+  }finally{await h.pg.close();}
+});
+test('published wellness hours and daily cap are enforced by the database transaction',async()=>{
+  const h=await reservationHarness();try{
+    const rules={...DEFAULT_BOOKING_RULES,wellnessHours:[9,10,11,12],wellnessDailyHours:3};
+    await h.pg.query('insert into kv_store_66cb1054 values($1,$2::jsonb)',['cms:published',JSON.stringify({content:{bookingRules:rules}})]);
+    const slot={date:'2027-03-08',gite:'soum',status:'accepted'};
+    for (const hour of [9,10,11]) assert.equal((await h.client.rpc('soulor_write_reservation',{p_kind:'wellness',p_key:`booking:test${hour}`,p_expected:null,p_booking:{...slot,hour}})).data.success,true);
+    assert.equal((await h.client.rpc('soulor_write_reservation',{p_kind:'wellness',p_key:'booking:test12',p_expected:null,p_booking:{...slot,hour:12}})).data.code,'daily_limit');
+    assert.equal((await h.client.rpc('soulor_write_reservation',{p_kind:'wellness',p_key:'booking:test13',p_expected:null,p_booking:{...slot,hour:13}})).data.code,'invalid');
+    assert.equal((await h.client.rpc('soulor_write_reservation',{p_kind:'wellness',p_key:'booking:tech12',p_expected:null,p_booking:{...slot,gite:'tech',hour:12}})).data.success,true);
+  }finally{await h.pg.close();}
+});
+test('admin reservation editor rejects malformed dates and unknown gîtes',()=>{
+  assert.throws(()=>adminReservationRecord('gite',{gite:'soum',startDate:'2027-02-30',endDate:'2027-03-02'}),/Dates/);
+  assert.throws(()=>adminReservationRecord('wellness',{gite:'unknown',date:'2027-02-07',hour:12}),/Gîte/);
+});
 test('the manager sees the declared gîte on a wellness reservation',()=>{
   const named=presentReservation('wellness','booking:fixture',{date:'2027-02-07',hour:16,gite:'soum',clientName:'Client fictif'},'revision');
   assert.equal(named.gite,'soum');
@@ -78,9 +121,9 @@ test('Airbnb conflicts and outages block confirmations; read failures never retu
 });
 test('multi-slot wellness SQL rolls back every slot when one conflicts and protects restored slots',async()=>{
   const h=await reservationHarness();try{
-    const slot={id:'existing',date:'2027-02-06',hour:12,clientName:'Test',clientEmail:'test@example.test'};
+    const slot={id:'existing',date:'2027-02-06',hour:15,gite:'soum',clientName:'Test',clientEmail:'test@example.test'};
     await h.seed('wellness','booking:existing',slot);
-    const result=await h.client.rpc('soulor_create_wellness_group',{p_bookings:[{...slot,id:'new11',hour:11},{...slot,id:'new12',hour:12}]});assert.equal(result.data.code,'conflict');
+    const result=await h.client.rpc('soulor_create_wellness_group',{p_bookings:[{...slot,id:'new16',gite:'tech',hour:16},{...slot,id:'new15',gite:'tech',hour:15}]});assert.equal(result.data.code,'conflict');
     assert.equal((await h.pg.query('select count(*)::int as total from kv_store_2b20b999')).rows[0].total,1);
     const row=(await h.request()).data.reservations[0];
     const archive=await h.request('/wellness/'+encodeURIComponent(row.id),{method:'POST',body:{action:'archive',revision:row.revision}});assert.equal(archive.status,200);

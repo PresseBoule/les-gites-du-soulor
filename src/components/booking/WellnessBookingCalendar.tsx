@@ -9,14 +9,23 @@ import { Label } from "../ui/label";
 import { Droplets, Flame, X } from "lucide-react";
 import { toast } from "sonner";
 import { projectId, publicAnonKey } from "../../utils/supabase/info";
-import { HOURS as TIME_SLOTS, GITES, MAX_DAILY_SLOTS, localDateKey as toLocalDateStr } from "../../lib/booking/wellnessRules.mjs";
+import { GITES, localDateKey as toLocalDateStr } from "../../lib/booking/wellnessRules.mjs";
+import { DEFAULT_BOOKING_RULES } from '../../lib/bookingRules.mjs';
+import { useAdmin } from '../../contexts/AdminContext';
+import { CmsText } from '../admin/CmsFields';
 
 interface Booking {
   date: string;
   hour: number;
+  status?: string;
+  archivedAt?: string | null;
 }
 
 export function WellnessBookingCalendar() {
+  const {content}=useAdmin();
+  const rules=content.bookingRules || DEFAULT_BOOKING_RULES;
+  const TIME_SLOTS=rules.wellnessHours;
+  const MAX_DAILY_SLOTS=rules.wellnessDailyHours;
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedSlots, setSelectedSlots] = useState<number[]>([]);
@@ -73,6 +82,8 @@ export function WellnessBookingCalendar() {
     return bookings.some(
       (booking) =>
         booking.date === dateStr &&
+        !booking.archivedAt &&
+        !['cancelled', 'rejected'].includes(booking.status || '') &&
         Number(booking.hour) === hour
     );
   };
@@ -97,7 +108,7 @@ export function WellnessBookingCalendar() {
         const nextSlots = [...prevSlots, hour];
 
         if (nextSlots.length > MAX_DAILY_SLOTS) {
-          toast.error("Maximum 2 heures de réservation par jour et par gîte.");
+          toast.error(`Maximum ${MAX_DAILY_SLOTS} heure(s) de réservation par jour et par gîte.`);
           return prevSlots;
         }
 
@@ -109,7 +120,7 @@ export function WellnessBookingCalendar() {
   const handleOpenDialog = () => {
     if (!loading && !loadError && !saving && selectedSlots.length > 0) {
       if (selectedSlots.length > MAX_DAILY_SLOTS) {
-        toast.error("Maximum 2 heures de réservation par jour et par gîte.");
+        toast.error(`Maximum ${MAX_DAILY_SLOTS} heure(s) de réservation par jour et par gîte.`);
         return;
       }
       setDialogOpen(true);
@@ -122,7 +133,7 @@ export function WellnessBookingCalendar() {
     }
 
     if (selectedSlots.length > MAX_DAILY_SLOTS) {
-      toast.error("Maximum 2 heures de réservation par jour et par gîte.");
+      toast.error(`Maximum ${MAX_DAILY_SLOTS} heure(s) de réservation par jour et par gîte.`);
       return;
     }
 
@@ -189,39 +200,39 @@ export function WellnessBookingCalendar() {
   };
 
   return (
-    <div className="min-h-screen bg-[#2d3843] p-4 md:p-8">
+    <div className="min-h-screen bg-[var(--booking-background)] p-4 md:p-8">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-8">
-          <h1 className="text-4xl text-[#c4a574] mb-4" style={{ fontFamily: 'serif' }}>
-            Réservation
+          <h1 className="text-4xl text-[var(--booking-accent)] mb-4" style={{ fontFamily: 'serif' }}>
+            <CmsText id="booking-wellness-title">Réservation</CmsText>
           </h1>
 
           {/* Bain Nordique & Sauna Display */}
           <div className="flex items-center justify-center gap-2 sm:gap-6 mb-4">
-            <div className="flex items-center gap-2 px-2 sm:px-6 py-3 bg-[#3a4a5a] rounded-lg border-2 border-[#c4a574] text-sm sm:text-base">
-              <Droplets className="w-6 h-6 text-[#c4a574]" />
-              <span className="text-[#c4a574]">Bain Nordique</span>
+            <div className="flex items-center gap-2 px-2 sm:px-6 py-3 bg-[var(--booking-surface)] rounded-lg border-2 border-[var(--booking-accent)] text-sm sm:text-base">
+              <Droplets className="w-6 h-6 text-[var(--booking-accent)]" />
+              <span className="text-[var(--booking-accent)]">Bain Nordique</span>
             </div>
-            <span className="text-[#c4a574] text-2xl">&</span>
-            <div className="flex items-center gap-2 px-2 sm:px-6 py-3 bg-[#3a4a5a] rounded-lg border-2 border-[#c4a574] text-sm sm:text-base">
-              <Flame className="w-6 h-6 text-[#c4a574]" />
-              <span className="text-[#c4a574]">Sauna</span>
+            <span className="text-[var(--booking-accent)] text-2xl">&</span>
+            <div className="flex items-center gap-2 px-2 sm:px-6 py-3 bg-[var(--booking-surface)] rounded-lg border-2 border-[var(--booking-accent)] text-sm sm:text-base">
+              <Flame className="w-6 h-6 text-[var(--booking-accent)]" />
+              <span className="text-[var(--booking-accent)]">Sauna</span>
             </div>
           </div>
 
           <p className="text-gray-300 mb-1">
-            Réservez votre créneau par tranche d'une heure
+            <CmsText id="booking-wellness-intro">Réservez votre créneau par tranche d'une heure</CmsText>
           </p>
-          <p className="text-[#c4a574] text-sm">
-            Gratuit - Compris dans le prix de votre séjour
+          <p className="text-[var(--booking-accent)] text-sm">
+            <CmsText id="booking-wellness-free">Gratuit - Compris dans le prix de votre séjour</CmsText>
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Calendar Section */}
-          <Card className="lg:col-span-1 bg-[#3a4a5a] border-[#4a5a6a]">
+          <Card className="lg:col-span-1 bg-[var(--booking-surface)] border-[var(--booking-surface)]">
             <CardHeader>
-              <CardTitle className="text-[#c4a574]">Sélectionnez une date</CardTitle>
+              <CardTitle className="text-[var(--booking-accent)]"><CmsText id="booking-wellness-date">Sélectionnez une date</CmsText></CardTitle>
             </CardHeader>
             <CardContent className="flex justify-center">
               <Calendar
@@ -230,15 +241,15 @@ export function WellnessBookingCalendar() {
                 selected={selectedDate}
                 onSelect={handleDateChange}
                 disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
-                className="rounded-md border-[#4a5a6a]"
+                className="rounded-md border-[var(--booking-surface)]"
               />
             </CardContent>
           </Card>
 
           {/* Time Slots Section */}
-          <Card className="lg:col-span-2 bg-[#3a4a5a] border-[#4a5a6a]">
+          <Card className="lg:col-span-2 bg-[var(--booking-surface)] border-[var(--booking-surface)]">
             <CardHeader>
-              <CardTitle className="text-[#c4a574] flex items-center gap-3">
+              <CardTitle className="text-[var(--booking-accent)] flex items-center gap-3">
                 <Droplets className="w-6 h-6" />
                 <Flame className="w-6 h-6" />
                 {selectedDate
@@ -251,14 +262,14 @@ export function WellnessBookingCalendar() {
                   : "Sélectionnez une date"}
               </CardTitle>
               <CardDescription className="text-gray-400">
-                Réservations disponibles de 15h à 2h du matin. À partir de 2h, le système de traitement et filtration se met en route pour le nettoyage de l'eau.
+                <CmsText id="booking-wellness-hours-note">Réservations disponibles de 15h à 2h du matin. À partir de 2h, le système de traitement et filtration se met en route pour le nettoyage de l’eau.</CmsText>
                 <br />
-                <span className="text-[#c4a574]">Choisissez jusqu’à deux créneaux d’une heure, consécutifs ou non.</span>
+                <span className="text-[var(--booking-accent)]">Choisissez jusqu’à {MAX_DAILY_SLOTS} créneau{MAX_DAILY_SLOTS>1?'x':''} d’une heure, consécutifs ou non.</span>
               </CardDescription>
             </CardHeader>
             <CardContent>
               {loadError ? <div role="alert" className="text-white py-8">Calendrier indisponible. Aucune réservation ne peut être effectuée.<Button onClick={() => void fetchBookings()}>Réessayer</Button></div> : loading ? (
-                <div className="text-center text-[#c4a574] py-8">Chargement des réservations...</div>
+                <div className="text-center text-[var(--booking-accent)] py-8">Chargement des réservations...</div>
               ) : (
                 <>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
@@ -279,10 +290,10 @@ export function WellnessBookingCalendar() {
                         p-4 rounded-lg border-2 transition-colors duration-200
                         ${
                           isBooked
-                            ? "bg-[#4a5a6a] border-[#8195a3] text-gray-500 cursor-not-allowed opacity-50"
+                            ? "bg-[var(--booking-surface)] border-[#8195a3] text-gray-500 cursor-not-allowed opacity-50"
                             : isSelected
-                            ? "bg-[#c4a574] border-[#c4a574] text-[#1a252f] cursor-pointer shadow-lg"
-                            : "bg-[#2d3843] border-[#c4a574] text-[#c4a574] hover:bg-[#c4a574] hover:text-[#1a252f] cursor-pointer"
+                            ? "bg-[var(--booking-accent)] border-[var(--booking-accent)] text-[var(--booking-background)] cursor-pointer shadow-lg"
+                            : "bg-[var(--booking-background)] border-[var(--booking-accent)] text-[var(--booking-accent)] hover:bg-[var(--booking-accent)] hover:text-[var(--booking-background)] cursor-pointer"
                         }
                       `}
                     >
@@ -301,13 +312,13 @@ export function WellnessBookingCalendar() {
 
               {/* Bouton de validation */}
               {selectedSlots.length > 0 && (
-                <div className="mt-6 flex items-center justify-between bg-[#2d3843] p-4 rounded-lg border-2 border-[#c4a574]">
-                  <div className="text-[#c4a574]">
+                <div className="mt-6 flex items-center justify-between bg-[var(--booking-background)] p-4 rounded-lg border-2 border-[var(--booking-accent)]">
+                  <div className="text-[var(--booking-accent)]">
                     <span className="font-semibold">{selectedSlots.length}</span> créneau{selectedSlots.length > 1 ? 'x' : ''} sélectionné{selectedSlots.length > 1 ? 's' : ''}
                   </div>
                   <Button
                     onClick={handleOpenDialog}
-                    className="bg-[#c4a574] text-[#1a252f] hover:bg-[#a08960]"
+                    className="bg-[var(--booking-accent)] text-[var(--booking-background)] hover:bg-[var(--booking-accent)]"
                   >
                     Valider la sélection
                   </Button>
@@ -320,13 +331,13 @@ export function WellnessBookingCalendar() {
         </div>
 
         {/* Règle de réservation */}
-        <div className="mt-6 p-4 rounded-lg bg-[#3a4a5a] border border-[#c4a574]/60 text-center">
-          <p className="text-[#c4a574] font-semibold mb-1">
-            Maximum 2 heures par jour et par gîte
+        <div className="mt-6 p-4 rounded-lg bg-[var(--booking-surface)] border border-[var(--booking-accent)]/60 text-center">
+          <p className="text-[var(--booking-accent)] font-semibold mb-1">
+            Maximum {MAX_DAILY_SLOTS} heure{MAX_DAILY_SLOTS>1?'s':''} par jour et par gîte
           </p>
           <p className="text-gray-300 text-sm leading-relaxed">
-            L’accès au bain nordique et au sauna est limité à 2 heures de réservation par jour et par gîte.
-            Ces 2 heures peuvent être réparties sur plusieurs créneaux, sous réserve de disponibilité.
+            L’accès au bain nordique et au sauna est limité à {MAX_DAILY_SLOTS} heure{MAX_DAILY_SLOTS>1?'s':''} de réservation par jour et par gîte.
+            {MAX_DAILY_SLOTS>1&&<> Ces heures peuvent être réparties sur plusieurs créneaux, sous réserve de disponibilité.</>}
           </p>
         </div>
 
@@ -340,7 +351,7 @@ export function WellnessBookingCalendar() {
             />
 
             {/* Modal Content */}
-            <div className="relative bg-[#3a4a5a] border-2 border-[#4a5a6a] rounded-lg shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+            <div className="relative bg-[var(--booking-surface)] border-2 border-[var(--booking-surface)] rounded-lg shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
               {/* Close Button */}
               <button
                 onClick={() => setDialogOpen(false)}
@@ -350,8 +361,8 @@ export function WellnessBookingCalendar() {
               </button>
 
               {/* Header */}
-              <div className="p-6 border-b border-[#4a5a6a]">
-                <h2 className="text-[#c4a574] flex items-center gap-2 text-xl">
+              <div className="p-6 border-b border-[var(--booking-surface)]">
+                <h2 className="text-[var(--booking-accent)] flex items-center gap-2 text-xl">
                   <Droplets className="w-5 h-5" />
                   <Flame className="w-5 h-5" />
                   Confirmer votre réservation
@@ -362,7 +373,7 @@ export function WellnessBookingCalendar() {
                   </p>
                   <div className="space-y-1">
                     {[...selectedSlots].sort((a, b) => a - b).map((hour, index) => (
-                      <div key={`modal-slot-${hour}`} className="text-[#c4a574] text-sm">
+                      <div key={`modal-slot-${hour}`} className="text-[var(--booking-accent)] text-sm">
                         Créneau {index + 1}: {hour}h00 - {hour === 23 ? "0h" : hour === 1 ? "2h" : `${hour + 1}h`}00
                       </div>
                     ))}
@@ -374,7 +385,7 @@ export function WellnessBookingCalendar() {
               <div className="p-6 space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="modal-gite" className="text-gray-300">Votre gîte</Label>
-                  <select id="modal-gite" required value={selectedGite} onChange={(e) => setSelectedGite(e.target.value)} className="w-full h-10 rounded-md bg-[#2d3843] border border-[#4a5a6a] px-3 text-gray-200">
+                  <select id="modal-gite" required value={selectedGite} onChange={(e) => setSelectedGite(e.target.value)} className="w-full h-10 rounded-md bg-[var(--booking-background)] border border-[var(--booking-surface)] px-3 text-gray-200">
                     <option value="">Sélectionnez votre gîte</option>
                     {Object.entries(GITES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
                   </select>
@@ -388,7 +399,7 @@ export function WellnessBookingCalendar() {
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder="Jean Dupont"
-                    className="bg-[#2d3843] border-[#4a5a6a] text-gray-200 placeholder:text-gray-500"
+                    className="bg-[var(--booking-background)] border-[var(--booking-surface)] text-gray-200 placeholder:text-gray-500"
                   />
                 </div>
                 <div className="space-y-2">
@@ -401,24 +412,24 @@ export function WellnessBookingCalendar() {
                     value={clientEmail}
                     onChange={(e) => setClientEmail(e.target.value)}
                     placeholder="jean@example.com"
-                    className="bg-[#2d3843] border-[#4a5a6a] text-gray-200 placeholder:text-gray-500"
+                    className="bg-[var(--booking-background)] border-[var(--booking-surface)] text-gray-200 placeholder:text-gray-500"
                   />
                 </div>
               </div>
 
               {/* Footer */}
-              <div className="p-6 border-t border-[#4a5a6a] flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+              <div className="p-6 border-t border-[var(--booking-surface)] flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
                 <Button
                   variant="outline"
                   onClick={() => setDialogOpen(false)}
-                  className="border-[#4a5a6a] text-gray-300 hover:bg-[#4a5a6a]"
+                  className="border-[var(--booking-surface)] text-gray-300 hover:bg-[var(--booking-surface)]"
                 >
                   Annuler
                 </Button>
                 <Button
                   onClick={handleBooking}
                   disabled={!clientName || !clientEmail || !selectedGite || saving || loading || loadError}
-                  className="bg-[#c4a574] text-[#1a252f] hover:bg-[#a08960] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="bg-[var(--booking-accent)] text-[var(--booking-background)] hover:bg-[var(--booking-accent)] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Confirmer la réservation
                 </Button>

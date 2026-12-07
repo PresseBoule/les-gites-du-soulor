@@ -123,6 +123,8 @@ export interface Texts {
 }
 
 export interface SiteContent {
+  bookingRules?: { minNights: number; maxNights: number; wellnessDailyHours: number; wellnessHours: number[] };
+  calendarTheme?: { background: string; surface: string; accent: string };
   seasonPeriods?: [string, string, string][];
   fields?: Record<string, { kind: 'text' | 'image'; value: string }>;
   images?: Record<string, string>;
@@ -140,6 +142,8 @@ export interface SiteContent {
 
 // Contenu par défaut (celui actuellement dans le site)
 export const defaultContent: SiteContent = {
+  bookingRules: { minNights: 1, maxNights: 366, wellnessDailyHours: 2, wellnessHours: [15,16,17,18,19,20,21,22,23,0,1] },
+  calendarTheme: { background: '#2d3843', surface: '#3a4a5a', accent: '#c4a574' },
   seasonPeriods: SEASON_PERIODS,
   tarifs: [
     {
