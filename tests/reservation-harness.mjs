@@ -4,6 +4,7 @@ import {transform} from 'esbuild';
 import {Hono} from 'hono';
 import {PGlite} from '@electric-sql/pglite';
 import * as model from '../src/lib/reservationModel.mjs';
+import {DEFAULT_BOOKING_RULES} from '../src/lib/bookingRules.mjs';
 import {digest} from '../src/supabase/functions/server/security.mjs';
 const source=fs.readFileSync(new URL('../src/supabase/functions/server/reservationAdmin.ts',import.meta.url),'utf8').replace(/^import .*?;\r?\n/gm,'').replace('export function','function');
 const code=(await transform(source+'\nglobalThis.mount=mountReservationAdmin;', {loader:'ts',format:'iife'})).code;
@@ -11,8 +12,10 @@ export async function reservationHarness() {
   const pg=new PGlite();
   await pg.exec(`create role anon;create role authenticated;create role service_role;
     create table kv_store_497309b8(key text primary key,value jsonb not null);
-    create table kv_store_2b20b999(key text primary key,value jsonb not null);`);
+    create table kv_store_2b20b999(key text primary key,value jsonb not null);
+    create table kv_store_66cb1054(key text primary key,value jsonb not null);`);
   await pg.exec(fs.readFileSync(new URL('../supabase/migrations/20261106_reservation_management.sql',import.meta.url),'utf8'));
+  await pg.exec(fs.readFileSync(new URL('../supabase/migrations/20261201_admin_booking_rules.sql',import.meta.url),'utf8'));
   await pg.exec(fs.readFileSync(new URL('../supabase/migrations/20261106_protect_reservation_data.sql',import.meta.url),'utf8'));
   const state={failure:false,blocks:[],externalFailure:false};
   const client={from(table){
@@ -29,7 +32,7 @@ export async function reservationHarness() {
     }catch(error){return {error};}
   }};
   const app=new Hono();app.onError((error,c)=>c.json({success:false,message:'Service indisponible'},503));
-  const ctx=vm.createContext({...model,digest,structuredClone,Date,JSON,Object,Array,Map,Set,Error,String,Number,console});vm.runInContext(code,ctx);
+  const ctx=vm.createContext({...model,DEFAULT_BOOKING_RULES,digest,structuredClone,Date,JSON,Object,Array,Map,Set,Error,String,Number,crypto:globalThis.crypto,console});vm.runInContext(code,ctx);
   ctx.mount(app,{prefix:'/cms',db:()=>client,authorized:async c=>c.req.header('X-CMS-Session')==='fixture-session',fetchBlocks:async()=>{if(state.externalFailure)throw Error('Airbnb offline');return state.blocks;}});
   const request=async(path='',{method='GET',body,auth=true}={})=>{const r=await app.request('http://localhost/cms/admin/reservations'+path,{method,headers:{'content-type':'application/json',...(auth?{'X-CMS-Session':'fixture-session'}:{})},...(body?{body:JSON.stringify(body)}:{})});return {status:r.status,data:await r.json()};};
   const seed=async(kind,key,value)=>pg.query(`insert into ${model.TABLES[kind]} values($1,$2::jsonb)`,[key,JSON.stringify(value)]);

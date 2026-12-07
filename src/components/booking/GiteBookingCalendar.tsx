@@ -10,6 +10,7 @@ import {
   type Season,
 } from '../../lib/booking/seasonPricing';
 import { toast } from 'sonner';
+import { CmsText } from '../admin/CmsFields';
 
 interface Booking {
   gite: string;
@@ -22,9 +23,10 @@ interface GiteBookingCalendarProps {
   gite: string;
   projectId: string;
   publicAnonKey: string;
+  bookingRules?: {minNights:number;maxNights:number};
 }
 
-export function GiteBookingCalendar({ gite, projectId, publicAnonKey }: GiteBookingCalendarProps) {
+export function GiteBookingCalendar({ gite, projectId, publicAnonKey, bookingRules }: GiteBookingCalendarProps) {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedStart, setSelectedStart] = useState<Date | null>(null);
   const [selectedEnd, setSelectedEnd] = useState<Date | null>(null);
@@ -184,7 +186,7 @@ export function GiteBookingCalendar({ gite, projectId, publicAnonKey }: GiteBook
   }) => {
     if (!selectedStart || !selectedEnd) return;
 
-    const validation = validateBooking(selectedStart, selectedEnd, pricing);
+    const validation = validateBooking(selectedStart, selectedEnd, pricing, bookingRules);
     if (!validation.valid) {
       toast.error(validation.error);
       return;
@@ -291,7 +293,7 @@ export function GiteBookingCalendar({ gite, projectId, publicAnonKey }: GiteBook
 
   let priceInfo = null;
   if (selectedStart && selectedEnd) {
-    const validation = validateBooking(selectedStart, selectedEnd, pricing);
+    const validation = validateBooking(selectedStart, selectedEnd, pricing, bookingRules);
     if (validation.valid) {
       const { total, breakdown, season } = calculatePrice(selectedStart, selectedEnd, pricing);
       priceInfo = { total, breakdown, season };
@@ -302,27 +304,27 @@ export function GiteBookingCalendar({ gite, projectId, publicAnonKey }: GiteBook
     <div className="max-w-5xl mx-auto space-y-6">
       {pricingError && <p role="alert" className="text-amber-200">{pricingError}</p>}
       {/* En-tête du calendrier avec style élégant */}
-      <div className="relative bg-gradient-to-br from-[#3a4a5a] to-[#2d3843] rounded-xl shadow-2xl overflow-hidden">
+      <div className="relative bg-gradient-to-br from-[var(--booking-surface)] to-[var(--booking-background)] rounded-xl shadow-2xl overflow-hidden">
         {/* Bordure dorée décorative */}
-        <div className="absolute inset-0 border-4 border-[#c4a574]/30 rounded-xl pointer-events-none"></div>
-        <div className="absolute inset-1 border border-[#c4a574]/20 rounded-lg pointer-events-none"></div>
+        <div className="absolute inset-0 border-4 border-[var(--booking-accent)]/30 rounded-xl pointer-events-none"></div>
+        <div className="absolute inset-1 border border-[var(--booking-accent)]/20 rounded-lg pointer-events-none"></div>
 
         <div className="relative p-4 sm:p-8">
           <div className="flex items-center justify-between mb-8">
             <button
               onClick={previousMonth}
-              className="p-3 hover:bg-[#c4a574]/20 rounded-lg transition-all duration-300 text-[#c4a574] hover:scale-110"
+              className="p-3 hover:bg-[var(--booking-accent)]/20 rounded-lg transition-all duration-300 text-[var(--booking-accent)] hover:scale-110"
             >
               <ChevronLeft size={28} />
             </button>
 
-            <h3 className="capitalize text-[#c4a574] tracking-[0.3em] text-xl font-light">
+            <h3 className="capitalize text-[var(--booking-accent)] tracking-[0.3em] text-xl font-light">
               {monthName}
             </h3>
 
             <button
               onClick={nextMonth}
-              className="p-3 hover:bg-[#c4a574]/20 rounded-lg transition-all duration-300 text-[#c4a574] hover:scale-110"
+              className="p-3 hover:bg-[var(--booking-accent)]/20 rounded-lg transition-all duration-300 text-[var(--booking-accent)] hover:scale-110"
             >
               <ChevronRight size={28} />
             </button>
@@ -331,7 +333,7 @@ export function GiteBookingCalendar({ gite, projectId, publicAnonKey }: GiteBook
           {/* Jours de la semaine */}
           <div className="grid grid-cols-7 gap-1 sm:gap-3 mb-4">
             {['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map((day) => (
-              <div key={day} className="text-center text-[#c4a574]/80 text-xs sm:text-sm py-3 sm:tracking-widest font-light">
+              <div key={day} className="text-center text-[var(--booking-accent)]/80 text-xs sm:text-sm py-3 sm:tracking-widest font-light">
                 {day}
               </div>
             ))}
@@ -365,10 +367,10 @@ export function GiteBookingCalendar({ gite, projectId, publicAnonKey }: GiteBook
                   disabled={!canClick}
                   className={`
                     aspect-square p-1 sm:p-3 rounded-lg text-sm transition-all duration-300 relative group
-                    ${isBooked && !selectedStart ? 'bg-[#2d3843]/50 text-gray-600 cursor-not-allowed' : ''}
-                    ${isPastDate ? 'bg-[#2d3843]/30 text-gray-700 cursor-not-allowed opacity-50' : ''}
-                    ${(isSelectedDate && !isBooked) || isStartOfSelection || isEndOfSelection ? 'bg-[#c4a574] text-white shadow-xl scale-105 border-2 border-[#c4a574]' : ''}
-                    ${canClick && !isSelectedDate ? 'hover:bg-[#c4a574]/30 text-[#e8e8e8] hover:scale-105 hover:shadow-lg' : ''}
+                    ${isBooked && !selectedStart ? 'bg-[var(--booking-background)]/50 text-gray-600 cursor-not-allowed' : ''}
+                    ${isPastDate ? 'bg-[var(--booking-background)]/30 text-gray-700 cursor-not-allowed opacity-50' : ''}
+                    ${(isSelectedDate && !isBooked) || isStartOfSelection || isEndOfSelection ? 'bg-[var(--booking-accent)] text-white shadow-xl scale-105 border-2 border-[var(--booking-accent)]' : ''}
+                    ${canClick && !isSelectedDate ? 'hover:bg-[var(--booking-accent)]/30 text-[#e8e8e8] hover:scale-105 hover:shadow-lg' : ''}
                     ${canClick && !isSelectedDate ? 'border-2' : 'border'}
                   `}
                   style={{
@@ -395,25 +397,25 @@ export function GiteBookingCalendar({ gite, projectId, publicAnonKey }: GiteBook
       </div>
 
       {/* Légende des saisons avec style élégant */}
-      <div className="relative bg-gradient-to-br from-[#3a4a5a] to-[#2d3843] rounded-xl shadow-xl overflow-hidden">
-        <div className="absolute inset-0 border-2 border-[#c4a574]/30 rounded-xl pointer-events-none"></div>
+      <div className="relative bg-gradient-to-br from-[var(--booking-surface)] to-[var(--booking-background)] rounded-xl shadow-xl overflow-hidden">
+        <div className="absolute inset-0 border-2 border-[var(--booking-accent)]/30 rounded-xl pointer-events-none"></div>
 
         <div className="relative p-6">
           <div className="flex items-center gap-3 mb-5">
-            <Info size={18} className="text-[#c4a574]" />
-            <span className="text-sm uppercase tracking-[0.2em] text-[#c4a574] font-light">Légende des saisons</span>
+            <Info size={18} className="text-[var(--booking-accent)]" />
+            <span className="text-sm uppercase tracking-[0.2em] text-[var(--booking-accent)] font-light"><CmsText id="booking-gites-legend">Légende des saisons</CmsText></span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
-            <div className="flex items-center gap-4 bg-[#2d3843]/30 p-3 rounded-lg border border-[#c4a574]/10">
-              <div className="w-6 h-6 rounded-full border-2 border-[#c4a574]/30 shadow-inner" style={{ backgroundColor: getSeasonColor('basse') }}></div>
+            <div className="flex items-center gap-4 bg-[var(--booking-background)]/30 p-3 rounded-lg border border-[var(--booking-accent)]/10">
+              <div className="w-6 h-6 rounded-full border-2 border-[var(--booking-accent)]/30 shadow-inner" style={{ backgroundColor: getSeasonColor('basse') }}></div>
               <span className="text-[#e8e8e8] font-light">Basse saison</span>
             </div>
-            <div className="flex items-center gap-4 bg-[#2d3843]/30 p-3 rounded-lg border border-[#c4a574]/10">
-              <div className="w-6 h-6 rounded-full border-2 border-[#c4a574]/30 shadow-inner" style={{ backgroundColor: getSeasonColor('moyenne') }}></div>
+            <div className="flex items-center gap-4 bg-[var(--booking-background)]/30 p-3 rounded-lg border border-[var(--booking-accent)]/10">
+              <div className="w-6 h-6 rounded-full border-2 border-[var(--booking-accent)]/30 shadow-inner" style={{ backgroundColor: getSeasonColor('moyenne') }}></div>
               <span className="text-[#e8e8e8] font-light">Moyenne saison</span>
             </div>
-            <div className="flex items-center gap-4 bg-[#2d3843]/30 p-3 rounded-lg border border-[#c4a574]/10">
-              <div className="w-6 h-6 rounded-full border-2 border-[#c4a574]/30 shadow-inner" style={{ backgroundColor: getSeasonColor('haute') }}></div>
+            <div className="flex items-center gap-4 bg-[var(--booking-background)]/30 p-3 rounded-lg border border-[var(--booking-accent)]/10">
+              <div className="w-6 h-6 rounded-full border-2 border-[var(--booking-accent)]/30 shadow-inner" style={{ backgroundColor: getSeasonColor('haute') }}></div>
               <span className="text-[#e8e8e8] font-light">Haute saison</span>
             </div>
           </div>
@@ -422,35 +424,35 @@ export function GiteBookingCalendar({ gite, projectId, publicAnonKey }: GiteBook
 
       {/* Résumé de la sélection avec style élégant */}
       {selectedStart && (
-        <div className="relative bg-gradient-to-br from-[#3a4a5a] to-[#2d3843] rounded-xl shadow-2xl overflow-hidden">
-          <div className="absolute inset-0 border-4 border-[#c4a574]/40 rounded-xl pointer-events-none"></div>
-          <div className="absolute inset-1 border border-[#c4a574]/20 rounded-lg pointer-events-none"></div>
+        <div className="relative bg-gradient-to-br from-[var(--booking-surface)] to-[var(--booking-background)] rounded-xl shadow-2xl overflow-hidden">
+          <div className="absolute inset-0 border-4 border-[var(--booking-accent)]/40 rounded-xl pointer-events-none"></div>
+          <div className="absolute inset-1 border border-[var(--booking-accent)]/20 rounded-lg pointer-events-none"></div>
 
           <div className="relative p-8 space-y-5">
-            <div className="flex items-center gap-3 border-b border-[#c4a574]/20 pb-4">
-              <Calendar size={20} className="text-[#c4a574]" />
-              <span className="uppercase tracking-[0.2em] text-sm text-[#c4a574] font-light">Votre réservation</span>
+            <div className="flex items-center gap-3 border-b border-[var(--booking-accent)]/20 pb-4">
+              <Calendar size={20} className="text-[var(--booking-accent)]" />
+              <span className="uppercase tracking-[0.2em] text-sm text-[var(--booking-accent)] font-light"><CmsText id="booking-gites-selection">Votre réservation</CmsText></span>
             </div>
 
             <div className="space-y-4 text-[#e8e8e8]">
-              <div className="flex justify-between items-center text-sm bg-[#2d3843]/30 p-4 rounded-lg">
-                <span className="text-[#c4a574]/80 font-light">Arrivée</span>
+              <div className="flex justify-between items-center text-sm bg-[var(--booking-background)]/30 p-4 rounded-lg">
+                <span className="text-[var(--booking-accent)]/80 font-light">Arrivée</span>
                 <span className="font-light">{selectedStart.toLocaleDateString('fr-FR')}</span>
               </div>
               {selectedEnd && (
                 <>
-                  <div className="flex justify-between items-center text-sm bg-[#2d3843]/30 p-4 rounded-lg">
-                    <span className="text-[#c4a574]/80 font-light">Départ</span>
+                  <div className="flex justify-between items-center text-sm bg-[var(--booking-background)]/30 p-4 rounded-lg">
+                    <span className="text-[var(--booking-accent)]/80 font-light">Départ</span>
                     <span className="font-light">{selectedEnd.toLocaleDateString('fr-FR')}</span>
                   </div>
                   {priceInfo && (
                     <>
-                      <div className="flex justify-between items-center text-sm bg-[#2d3843]/30 p-4 rounded-lg">
-                        <span className="text-[#c4a574]/80 font-light">Saison</span>
+                      <div className="flex justify-between items-center text-sm bg-[var(--booking-background)]/30 p-4 rounded-lg">
+                        <span className="text-[var(--booking-accent)]/80 font-light">Saison</span>
                         <span className="capitalize font-light">{getSeasonLabel(priceInfo.season)}</span>
                       </div>
-                      <div className="border-t border-[#c4a574]/20 pt-5 mt-5">
-                        <div className="flex items-center gap-2 text-[#c4a574] mb-4">
+                      <div className="border-t border-[var(--booking-accent)]/20 pt-5 mt-5">
+                        <div className="flex items-center gap-2 text-[var(--booking-accent)] mb-4">
                           <Euro size={18} />
                           <span className="uppercase tracking-[0.2em] text-sm font-light">Tarification</span>
                         </div>
@@ -459,9 +461,9 @@ export function GiteBookingCalendar({ gite, projectId, publicAnonKey }: GiteBook
                             <span>{item}</span>
                           </div>
                         ))}
-                        <div className="flex justify-between mt-5 pt-5 border-t border-[#c4a574]/30 text-lg">
-                          <span className="text-[#c4a574] font-light tracking-wider">Total</span>
-                          <span className="text-[#c4a574] font-normal">{priceInfo.total}€</span>
+                        <div className="flex justify-between mt-5 pt-5 border-t border-[var(--booking-accent)]/30 text-lg">
+                          <span className="text-[var(--booking-accent)] font-light tracking-wider">Total</span>
+                          <span className="text-[var(--booking-accent)] font-normal">{priceInfo.total}€</span>
                         </div>
                       </div>
                     </>
@@ -474,14 +476,14 @@ export function GiteBookingCalendar({ gite, projectId, publicAnonKey }: GiteBook
               <button
                 onClick={() => setIsModalOpen(true)}
                 disabled={isLoading}
-                className="w-full bg-gradient-to-r from-[#c4a574] to-[#a08960] text-white hover:from-[#d4b584] hover:to-[#c4a574] py-4 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl hover:shadow-2xl uppercase tracking-[0.2em] text-sm font-light hover:scale-[1.02]"
+                className="w-full bg-gradient-to-r from-[var(--booking-accent)] to-[var(--booking-accent)] text-white hover:from-[var(--booking-accent)] hover:to-[var(--booking-accent)] py-4 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl hover:shadow-2xl uppercase tracking-[0.2em] text-sm font-light hover:scale-[1.02]"
               >
-                {isLoading ? 'Envoi en cours...' : 'Envoyer la demande'}
+                {isLoading ? 'Envoi en cours...' : <CmsText id="booking-gites-send">Envoyer la demande</CmsText>}
               </button>
             )}
 
             {selectedStart && !selectedEnd && (
-              <p className="text-sm text-[#c4a574]/70 text-center font-light">
+              <p className="text-sm text-[var(--booking-accent)]/70 text-center font-light">
                 Sélectionnez la date de départ pour continuer
               </p>
             )}

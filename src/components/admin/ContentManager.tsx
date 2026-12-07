@@ -6,6 +6,7 @@ import { ImageCodeEditor } from './ImageCodeEditor';
 import catalog from '../../content/catalog.json';
 import editablePaths from '../../content/editable-paths.json';
 import { SeasonEditor } from './SeasonEditor';
+import { BookingRulesEditor } from './BookingRulesEditor';
 const labels = { hero: 'Accueil', gites: 'Gîtes', tarifs: 'Tarifs', contact: 'Coordonnées', social: 'Réseaux sociaux', wellness: 'Bien-être', texts: 'Textes du site', infoCards: 'Informations', pages: 'Pages', images: 'Photos' };
 const pageNames = { '/': 'Accueil', '/tarifs': 'Tarifs', '/gites': 'Nos gîtes', '/bien-etre': 'Bien-être', '/contact': 'Contact', HomePage: 'Accueil', TarifsPage: 'Tarifs', ContactPage: 'Contact', BienEtrePage: 'Bien-être', GitesPage: 'Nos gîtes', GiteArrensMarsousPage: 'Présentation — Arrens-Marsous', GiteValAzunPage: 'Présentation — Val d’Azun', GiteBainNordiquePage: 'Présentation — Bain nordique', GiteProximiteLourdesPage: 'Présentation — Lourdes', Footer: 'Pied de page', LegalModal: 'Mentions et confidentialité', CookieBanner: 'Bannière cookies', Navigation: 'Menu', MentionsLegalesPage: 'Mentions légales' };
 const skip = new Set(['icon', 'icone', 'color', 'couleur', 'accentColor', 'id', 'slug', 'kind']);
@@ -27,6 +28,8 @@ export function ContentManager({ close }: { close: () => void }) {
   const { content, fields, updateContent, registerField, changePassword } = useAdmin();
   const [search, setSearch] = useState(''), [filter, setFilter] = useState(''), [security, setSecurity] = useState(false);
   const [seasons, setSeasons] = useState(false);
+  const [calendarColors, setCalendarColors] = useState(false);
+  const [bookingRules, setBookingRules] = useState(false);
   const [kind, setKind] = useState('');
   const [selected, setSelected] = useState<ContentField | null>(null), [draft, setDraft] = useState(''), [error, setError] = useState('');
   const [oldPassword, setOldPassword] = useState(''), [newPassword, setNewPassword] = useState(''), [confirmation, setConfirmation] = useState('');
@@ -39,12 +42,16 @@ export function ContentManager({ close }: { close: () => void }) {
   const select = (field: ContentField) => { registerField(field); setSelected(field); setDraft(field.value); setError(''); };
   const apply = async (value: string) => { if (!selected) return; try { await updateContent(selected.path, value); setSelected(null); } catch (error) { setError(error.message); } };
   return <EditorDialog title="Gérer le contenu du site" close={close}>
-    <div className="cms-tabs"><button onClick={() => { setSecurity(false); setSeasons(false); }}>Textes et photos</button><button onClick={() => { setSecurity(false); setSeasons(true); }}>Périodes tarifaires</button><button onClick={() => { setSecurity(true); setSeasons(false); }}>Mot de passe</button></div>
+    <div className="cms-tabs"><button onClick={() => { setSecurity(false); setSeasons(false); setCalendarColors(false); setBookingRules(false); }}>Textes et photos</button><button onClick={() => { setSecurity(false); setSeasons(true); setCalendarColors(false); setBookingRules(false); }}>Périodes tarifaires</button><button onClick={() => { setSecurity(false); setSeasons(false); setCalendarColors(true); setBookingRules(false); }}>Couleurs des calendriers</button><button onClick={() => { setSecurity(false); setSeasons(false); setCalendarColors(false); setBookingRules(true); }}>Règles des calendriers</button><button onClick={() => { setSecurity(true); setSeasons(false); setCalendarColors(false); setBookingRules(false); }}>Mot de passe</button></div>
     {security ? <form onSubmit={async event => { event.preventDefault(); setError(''); if (newPassword !== confirmation) { setError('Les mots de passe ne correspondent pas.'); return; } try { await changePassword(oldPassword, newPassword); setOldPassword(''); setNewPassword(''); setConfirmation(''); setError('Mot de passe modifié. Les autres sessions sont déconnectées.'); } catch (error) { setError(error.message); } }}>
       <label className="cms-label">Mot de passe actuel<input type="password" autoComplete="current-password" required value={oldPassword} onChange={event => setOldPassword(event.target.value)} /></label>
       <label className="cms-label">Nouveau mot de passe (12 caractères minimum)<input type="password" autoComplete="new-password" minLength={12} required value={newPassword} onChange={event => setNewPassword(event.target.value)} /></label>
       <label className="cms-label">Confirmer le nouveau mot de passe<input type="password" autoComplete="new-password" required value={confirmation} onChange={event => setConfirmation(event.target.value)} /></label><button type="submit">Changer le mot de passe</button>
-    </form> : seasons ? <SeasonEditor /> : <>
+    </form> : seasons ? <SeasonEditor /> : bookingRules ? <BookingRulesEditor /> : calendarColors ? <div>
+      <p>Les couleurs changent dans l’aperçu. Cliquez sur « Publier » dans la barre admin pour les rendre visibles aux visiteurs.</p>
+      {([['background', 'Fond sombre'], ['surface', 'Surface des cartes'], ['accent', 'Accent doré']] as const).map(([key, label]) =>
+        <label className="cms-label" key={key}>{label}<input type="color" value={content.calendarTheme?.[key] || { background: '#2d3843', surface: '#3a4a5a', accent: '#c4a574' }[key]} onChange={event => void updateContent(`calendarTheme.${key}`, event.target.value)} /></label>)}
+    </div> : <>
       <p>Recherchez un texte ou une photo. Les éléments des galeries et des fenêtres s’ajoutent à cette liste lorsque vous les ouvrez sur le site.</p>
       <p>Les montants se modifient dans les tarifs. Le prix de la semaine suit automatiquement sept nuits au tarif dégressif.</p>
       <label className="cms-label">Rechercher<input type="search" value={search} onChange={event => setSearch(event.target.value)} /></label>
