@@ -91,7 +91,7 @@ export function GitesPage() {
   ];
 
   return (
-    <div className="pt-24 pb-16">
+    <div className="pt-24 pb-16 max-md:pt-20 max-md:pb-10">
       <Helmet>
         <title>Gîtes 3 Personnes Pyrénées - 4 Logements Tout Confort | Les Gîtes du Soulor</title>
         <meta name="description" content="Découvrez nos 4 gîtes pour 3 personnes à Arrens-Marsous : Le Suyen, Le Tech, L'Estaing et Le Soum. Hébergements tout confort en montagne, Hautes-Pyrénées." />
@@ -99,7 +99,7 @@ export function GitesPage() {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="py-16 relative overflow-hidden">
+      <section className="py-16 max-md:py-7 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#2d3843]/50 to-transparent" />
         
         {/* Animated particles */}
@@ -145,7 +145,7 @@ export function GitesPage() {
               path="pages.gites.titre"
               value={content.pages?.gites?.titre || 'Nos Gîtes'}
               as="h1"
-              className="text-5xl text-white mb-4"
+              className="text-5xl max-md:text-3xl text-white mb-4 max-md:mb-2"
               style={{ fontFamily: 'serif' }}
             />
             <EditableText
@@ -158,7 +158,7 @@ export function GitesPage() {
         </div>
       </section>
 
-      <div className="container mx-auto px-4 text-center py-4">
+      <div className="container mx-auto px-4 text-center py-4 max-md:py-2">
         <Link to="/reservation/gites" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#c4a574] to-[#b89560] text-white font-semibold shadow-lg hover:from-[#b89560] hover:to-[#c4a574] transition-all">
           <Home size={20} /> Voir les disponibilités des gîtes
         </Link>
@@ -188,9 +188,9 @@ export function GitesPage() {
       </section>
 
       {/* Liste des Gîtes */}
-      <section className="py-16 relative">
+      <section className="py-16 max-md:py-5 relative">
         <div className="container mx-auto px-4">
-          <div className="space-y-16 max-w-6xl mx-auto">
+          <div className="space-y-16 max-md:space-y-5 max-w-6xl mx-auto">
             {gitesData.map((gite, index) => (
               <motion.div
                 key={gite.id}
@@ -198,7 +198,7 @@ export function GitesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.7, delay: index * 0.1 }}
-                className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 items-center`}
+                className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 max-md:gap-0 max-md:overflow-hidden max-md:rounded-2xl max-md:border max-md:border-white/10 max-md:bg-white/5 items-center`}
               >
                 {/* Image */}
                 <div className="w-full lg:w-1/2 relative group">
@@ -208,7 +208,7 @@ export function GitesPage() {
                     <motion.div
                       whileHover={{ scale: 1.03 }}
                       transition={{ duration: 0.3 }}
-                      className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl"
+                      className="relative aspect-[4/3] max-md:aspect-[2/1] rounded-2xl max-md:rounded-none overflow-hidden shadow-2xl max-md:shadow-none"
                     >
                       <EditableImage
                         path={`gites.${index}.image`}
@@ -221,7 +221,7 @@ export function GitesPage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-[#2d3843]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       
                       {/* Badge "Voir le gîte" */}
-                      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-y-0 translate-y-4">
+                      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 max-md:hidden opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-y-0 translate-y-4">
                         <div className="px-6 py-3 rounded-full bg-gradient-to-r from-[#c4a574] to-[#d4b584] text-white font-semibold shadow-lg"><CmsText id="GitesPage-text-001" scope={[index]}>{"Découvrir ce gîte →"}</CmsText></div>
                       </div>
 
@@ -233,15 +233,15 @@ export function GitesPage() {
                 </div>
 
                 {/* Content */}
-                <div className="w-full lg:w-1/2 space-y-6">
+                <div className="w-full lg:w-1/2 space-y-6 max-md:space-y-2 max-md:p-4">
                   <div>
-                    <div className="flex items-center gap-3 mb-3">
+                    <div className="flex items-center gap-3 mb-3 max-md:gap-2 max-md:mb-1">
                       <Star className="w-6 h-6 text-[#c4a574]" />
                       <EditableText
                         path={`gites.${index}.nom`}
                         value={gite.nom}
                         as="h2"
-                        className="text-4xl text-white"
+                        className="text-4xl max-md:text-2xl text-white"
                         style={{ fontFamily: 'serif' }}
                       />
                     </div>
@@ -250,13 +250,13 @@ export function GitesPage() {
                       path={`gites.${index}.description`}
                       value={gite.description}
                       as="p"
-                      className="text-white/70 text-lg leading-relaxed"
+                      className="text-white/70 text-lg leading-relaxed max-md:text-sm max-md:line-clamp-2"
                       multiline
                     />
                   </div>
 
                   {/* Infos rapides */}
-                  <div className="flex flex-wrap gap-4">
+                  <div className="flex flex-wrap gap-4 max-md:gap-2">
                     <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10">
                       <Home className="w-4 h-4 text-[#c4a574]" />
                       <EditableText
@@ -277,8 +277,8 @@ export function GitesPage() {
                     </div>
                   </div>
 
-                  {/* Équipements */}
-                  <div>
+                  {/* Équipements : récapitulatif complet visible sur les fiches */}
+                  <div className="max-md:hidden">
                     <h3 className="text-white/90 mb-3"><CmsText id="GitesPage-text-002" scope={[index]}>{"Équipements inclus"}</CmsText></h3>
                     <div className="grid grid-cols-2 gap-3">
                       {equipementsCommuns.slice(0, 4).map((equip, idx) => {
@@ -301,11 +301,9 @@ export function GitesPage() {
                   </div>
 
                   {/* CTA */}
-                  <Link to={`/gites/${gite.slug}`}>
-                    <motion.button
-                      whileHover={{ scale: 1.05, x: 5 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="group flex items-center gap-2 text-[#c4a574] hover:text-[#d4b584] transition-colors"
+                  <motion.div whileHover={{ scale: 1.05, x: 5 }} whileTap={{ scale: 0.95 }} className="w-fit origin-left">
+                    <Link to={`/gites/${gite.slug}`}
+                      className="group inline-flex items-center gap-2 text-[#c4a574] hover:text-[#d4b584] transition-colors max-md:min-h-11 max-md:rounded-lg max-md:bg-white/5 max-md:border max-md:border-white/15 max-md:px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <span className="font-semibold"><CmsText id="GitesPage-text-004" scope={[index]}>{"Voir tous les détails"}</CmsText></span>
                       <motion.span
@@ -314,8 +312,8 @@ export function GitesPage() {
                       >
                         →
                       </motion.span>
-                    </motion.button>
-                  </Link>
+                    </Link>
+                  </motion.div>
                 </div>
               </motion.div>
             ))}

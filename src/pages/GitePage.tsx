@@ -177,7 +177,7 @@ export function GitePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#3a4a5a] via-[#2d3843] to-[#3a4a5a] pt-32 pb-24">
+    <div className="min-h-screen bg-gradient-to-b from-[#3a4a5a] via-[#2d3843] to-[#3a4a5a] pt-32 pb-24 max-md:pt-20 max-md:pb-12">
       <div className="container mx-auto px-4" ref={ref}>
         {/* Back button */}
         <motion.div
@@ -200,10 +200,10 @@ export function GitePage() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-16 max-md:mb-5"
         >
-          <div className="inline-flex items-center gap-3 mb-4">
-            <h1 className="text-5xl md:text-6xl text-white bg-gradient-to-r from-white via-[#c4a574] to-white bg-clip-text text-transparent" style={{ fontFamily: 'serif' }}>
+          <div className="inline-flex items-center gap-3 mb-4 max-md:flex-wrap max-md:justify-center max-md:mb-2">
+            <h1 className="text-5xl max-md:text-3xl md:text-6xl text-white bg-gradient-to-r from-white via-[#c4a574] to-white bg-clip-text text-transparent" style={{ fontFamily: 'serif' }}>
               <EditableText path={`gites.${giteIndex}.nom`} value={gite.nom} as="span" />
             </h1>
             {gite.inConstruction && (
@@ -212,7 +212,7 @@ export function GitePage() {
             )}
           </div>
 
-          <div className="flex items-center justify-center gap-4 text-white/60">
+          <div className="flex items-center justify-center gap-4 text-white/60 max-md:flex-wrap max-md:gap-2 max-md:text-sm">
             <div className="flex items-center gap-2">
               <Users className="w-4 h-4" />
               <span><EditableText path={`gites.${giteIndex}.capacite`} value={gite.capacite} as="span" /></span>
@@ -236,7 +236,7 @@ export function GitePage() {
         </motion.div>
 
         {!gite.inConstruction && (
-          <div className="text-center mb-12">
+          <div className="text-center mb-12 max-md:mb-5">
             <Link to={giteReservationPath(slug)} className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#c4a574] to-[#b89560] text-white font-medium shadow-lg hover:from-[#b89560] hover:to-[#c4a574] transition-all">
               Réserver {gite.nom}
             </Link>
@@ -250,7 +250,7 @@ export function GitePage() {
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative mb-16 rounded-3xl overflow-hidden h-[60vh] max-h-[600px] cursor-pointer group bg-[#1a252f]"
+          className="relative mb-16 rounded-3xl overflow-hidden h-[60vh] max-md:h-[clamp(12rem,35svh,20rem)] max-md:mb-7 max-h-[600px] cursor-pointer group bg-[#1a252f]"
           onClick={() => handleOpenGallery(0)}
         >
           <EditableImage path={`gites.${giteIndex}.image`}

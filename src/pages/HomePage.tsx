@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { EditableText } from '../components/admin/EditableText';
 import { EditableImage } from '../components/admin/EditableImage';
 import { Calendar, Home, Map, Users, Ban } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 
 export function HomePage() {
@@ -31,7 +32,7 @@ export function HomePage() {
       </Helmet>
 
       {/* Hero Section */}
-      <section id="hero" className="pt-32 pb-16 relative min-h-screen flex flex-col justify-center">
+      <section id="hero" className="max-md:pt-24 max-md:pb-8 max-md:min-h-0 pt-32 pb-16 relative min-h-screen flex flex-col justify-center">
         {/* Background pattern */}
         <div className="absolute inset-0 opacity-5">
           <div className="absolute inset-0" style={{
@@ -65,13 +66,13 @@ export function HomePage() {
 
         <div className="container mx-auto px-4 relative z-10">
           {/* Title */}
-          <motion.div className="text-center mb-16">
+          <motion.div className="text-center mb-16 max-md:mb-5">
             {/* Subtitle */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mb-6"
+              className="mb-6 max-md:mb-3"
             >
               <EditableText
                 path="hero.badge"
@@ -101,12 +102,12 @@ export function HomePage() {
                 path="hero.titre"
                 value={content.hero.titre ? content.hero.titre.toUpperCase() : 'LES GÎTES DU SOULOR'}
                 as="h1"
-                className="text-5xl md:text-7xl lg:text-8xl tracking-[0.2em] bg-gradient-to-r from-white via-[#c4a574] to-white bg-clip-text text-transparent relative"
+                className="text-5xl max-md:text-[clamp(1.75rem,8vw,2.5rem)] max-md:tracking-[0.08em] max-md:text-balance md:text-7xl lg:text-8xl tracking-[0.2em] bg-gradient-to-r from-white via-[#c4a574] to-white bg-clip-text text-transparent relative"
                 style={{ fontFamily: 'serif' }}
               />
               
               {/* Animated underline */}
-              <motion.div className="flex justify-center gap-2 mt-6">
+              <motion.div className="flex justify-center gap-2 mt-6 max-md:mt-3">
                 <motion.div
                   className="h-1 w-20 bg-[#c4a574] rounded-full"
                   initial={{ scaleX: 0 }}
@@ -133,16 +134,26 @@ export function HomePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1.2 }}
-              className="mt-8 max-w-2xl mx-auto"
+              className="mt-8 max-md:mt-3 max-w-2xl mx-auto"
             >
               <EditableText
                 path="hero.sousTitre"
                 value={content.hero.sousTitre || 'Votre Refuge d\'Exception au Cœur des Pyrénées'}
                 as="p"
-                className="text-white/70 text-lg"
+                className="text-white/70 text-lg max-md:text-base"
               />
             </motion.div>
           </motion.div>
+
+          <div className="mx-auto mb-4 grid max-w-sm gap-2 md:hidden">
+            <Link to="/reservation/gites" className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#c4a574] px-4 py-2 text-sm font-semibold text-[#2d3843] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <Calendar aria-hidden="true" size={18} />
+              Voir les disponibilités
+            </Link>
+            <Link to="/gites" className="flex min-h-11 items-center justify-center rounded-full border border-white/30 px-4 py-2 text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              Découvrir les gîtes
+            </Link>
+          </div>
 
           {/* Image with Side Panels - Ultra Modern */}
           <motion.div
@@ -195,7 +206,7 @@ export function HomePage() {
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.4 }}
               >
-                <div className="h-[450px] relative overflow-hidden rounded-lg shadow-2xl">
+                <div className="h-[450px] max-md:h-[clamp(10rem,30svh,15rem)] relative overflow-hidden rounded-lg max-md:rounded-2xl shadow-2xl">
                   <EditableImage
                     path="hero.imageMain"
                     src={content.hero.imageMain || '/images/postimg/BZMLXsYh/2022-10-10.jpg'}
