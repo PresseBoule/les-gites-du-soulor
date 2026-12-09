@@ -1,3 +1,4 @@
+import { MobileDisclosure } from '../components/MobileDisclosure';
 import { CmsText } from '../components/admin/CmsFields';
 import { useAdmin } from '../contexts/AdminContext';
 import { useEffect } from 'react';
@@ -22,6 +23,9 @@ export function HomePage() {
       </div>
     );
   }
+
+  const gites = Array.isArray(content.gites) ? content.gites : [];
+  const capacities = [...new Set(gites.map(gite => gite.capacite?.trim()).filter(Boolean))];
 
   return (
     <>
@@ -265,8 +269,14 @@ export function HomePage() {
         </div>
       </section>
 
+      <ul className="mx-4 mb-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-center text-sm text-white/85 md:hidden" aria-label="Les gîtes en bref">
+        {gites.length > 0 && <li>{gites.length} gîtes</li>}
+        {capacities.length === 1 && <li>{capacities[0]} par gîte</li>}
+        <li><Link to="/bien-etre" className="text-[#e1c59c] underline underline-offset-4">Bain nordique et sauna</Link></li>
+      </ul>
+
       {/* Section SEO Introduction */}
-      <section className="py-16 relative">
+      <section className="py-16 max-md:py-3 relative">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <motion.div
@@ -274,15 +284,16 @@ export function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="p-10 rounded-3xl bg-gradient-to-br from-white/5 to-transparent border border-white/10 shadow-2xl"
+              className="p-10 max-md:p-0 max-md:border-0 max-md:bg-none max-md:shadow-none rounded-3xl bg-gradient-to-br from-white/5 to-transparent border border-white/10 shadow-2xl"
             >
-              <div className="prose prose-invert prose-lg max-w-none">
-                <h2 className="text-3xl text-white mb-6 text-center" style={{ fontFamily: 'serif' }}><CmsText id="HomePage-text-001" scope={[]}>{"Gîtes de Montagne à Arrens-Marsous, Val d'Azun"}</CmsText></h2>
+              <MobileDisclosure label="Découvrir les alentours">
+              <div className="prose prose-invert prose-lg max-w-none max-md:text-sm">
+                <h2 className="text-3xl text-white mb-6 text-center max-md:text-xl max-md:mb-3 max-md:text-left" style={{ fontFamily: 'serif' }}><CmsText id="HomePage-text-001" scope={[]}>{"Gîtes de Montagne à Arrens-Marsous, Val d'Azun"}</CmsText></h2>
                 
                 <p className="text-white/90 leading-relaxed mb-6"><CmsText id="HomePage-text-002" scope={[]}>{"Bienvenue aux "}</CmsText><strong className="text-[#c4a574]"><CmsText id="HomePage-text-003" scope={[]}>{"Gîtes du Soulor"}</CmsText></strong><CmsText id="HomePage-text-004" scope={[]}>{", votre havre de paix au cœur des "}</CmsText><strong className="text-[#c4a574]"><CmsText id="HomePage-text-005" scope={[]}>{"Hautes-Pyrénées"}</CmsText></strong><CmsText id="HomePage-text-006" scope={[]}>{". Nous vous proposons "}</CmsText><strong className="text-[#c4a574]"><CmsText id="HomePage-text-007" scope={[]}>{"4 gîtes pour 3 personnes"}</CmsText></strong><CmsText id="HomePage-text-008" scope={[]}>{" dans le charmant village d'"}</CmsText><strong className="text-[#c4a574]"><CmsText id="HomePage-text-009" scope={[]}>{"Arrens-Marsous"}</CmsText></strong><CmsText id="HomePage-text-010" scope={[]}>{", au pied du mythique "}</CmsText><strong className="text-[#c4a574]"><CmsText id="HomePage-text-011" scope={[]}>{"Col du Soulor"}</CmsText></strong><CmsText id="HomePage-text-012" scope={[]}>{". Que vous recherchiez un "}</CmsText><strong><CmsText id="HomePage-text-013" scope={[]}>{"week-end romantique"}</CmsText></strong><CmsText id="HomePage-text-014" scope={[]}>{", une "}</CmsText><strong><CmsText id="HomePage-text-015" scope={[]}>{"semaine de randonnée"}</CmsText></strong><CmsText id="HomePage-text-016" scope={[]}>{" ou un "}</CmsText><strong><CmsText id="HomePage-text-017" scope={[]}>{"séjour ressourçant avec bain nordique et sauna"}</CmsText></strong><CmsText id="HomePage-text-018" scope={[]}>{", nos hébergements de montagne vous offrent le cadre idéal pour vos vacances dans les Pyrénées."}</CmsText></p>
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-8">
-                  <div className="p-6 rounded-xl bg-white/5 border border-white/10">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-8 max-md:gap-3 max-md:my-4">
+                  <div className="p-6 max-md:p-3 rounded-xl bg-white/5 border border-white/10">
                     <h3 className="text-xl text-[#c4a574] mb-4 flex items-center gap-2">
                       <Home className="w-5 h-5" /><CmsText id="HomePage-text-019" scope={[]}>{"Nos 4 Gîtes pour 3 Personnes"}</CmsText></h3>
                     <p className="text-white/80 leading-relaxed text-sm mb-3">
@@ -290,7 +301,7 @@ export function HomePage() {
                     <p className="text-white/70 text-sm"><CmsText id="HomePage-text-026" scope={[]}>{"Tous nos gîtes sont indépendants, offrant intimité et tranquillité pour votre séjour en montagne."}</CmsText></p>
                   </div>
                   
-                  <div className="p-6 rounded-xl bg-white/5 border border-white/10">
+                  <div className="p-6 max-md:p-3 rounded-xl bg-white/5 border border-white/10">
                     <h3 className="text-xl text-[#c4a574] mb-4 flex items-center gap-2">
                       <Map className="w-5 h-5" /><CmsText id="HomePage-text-027" scope={[]}>{"Situation Géographique Idéale"}</CmsText></h3>
                     <p className="text-white/80 leading-relaxed text-sm mb-3"><CmsText id="HomePage-text-028" scope={[]}>{"Situés au cœur du "}</CmsText><strong className="text-white"><CmsText id="HomePage-text-029" scope={[]}>{"Val d'Azun"}</CmsText></strong><CmsText id="HomePage-text-030" scope={[]}>{", nos gîtes sont le point de départ parfait pour explorer le "}</CmsText><strong><CmsText id="HomePage-text-031" scope={[]}>{"Parc National des Pyrénées"}</CmsText></strong><CmsText id="HomePage-text-032" scope={[]}>{", les "}</CmsText><strong><CmsText id="HomePage-text-033" scope={[]}>{"stations de ski d'Hautacam et Grand Tourmalet"}</CmsText></strong><CmsText id="HomePage-text-034" scope={[]}>{", et les nombreux sentiers de randonnée de la région."}</CmsText></p>
@@ -300,7 +311,7 @@ export function HomePage() {
 
                 <p className="text-white/80 leading-relaxed mb-6"><CmsText id="HomePage-text-036" scope={[]}>{"Le "}</CmsText><strong><CmsText id="HomePage-text-037" scope={[]}>{"Val d'Azun"}</CmsText></strong><CmsText id="HomePage-text-038" scope={[]}>{" est une vallée préservée des Pyrénées, réputée pour sa beauté naturelle et son authenticité. En séjournant dans nos gîtes à "}</CmsText><strong><CmsText id="HomePage-text-039" scope={[]}>{"Arrens-Marsous"}</CmsText></strong><CmsText id="HomePage-text-040" scope={[]}>{", vous bénéficiez d'un accès privilégié aux "}</CmsText><strong><CmsText id="HomePage-text-041" scope={[]}>{"cols mythiques du Soulor et d'Aubisque"}</CmsText></strong><CmsText id="HomePage-text-042" scope={[]}>{", aux "}</CmsText><strong><CmsText id="HomePage-text-043" scope={[]}>{"lacs de montagne"}</CmsText></strong><CmsText id="HomePage-text-044" scope={[]}>{" (lac d'Estaing, lac d'Ilhéou), et à une multitude d'activités outdoor : "}</CmsText><em><CmsText id="HomePage-text-045" scope={[]}>{"randonnée pédestre"}</CmsText></em>, <em><CmsText id="HomePage-text-046" scope={[]}>{"VTT"}</CmsText></em>, <em><CmsText id="HomePage-text-047" scope={[]}>{"ski alpin et ski de fond"}</CmsText></em><CmsText id="HomePage-text-048" scope={[]}>{" en hiver, "}</CmsText><em><CmsText id="HomePage-text-049" scope={[]}>{"via ferrata"}</CmsText></em><CmsText id="HomePage-text-050" scope={[]}>{", et bien plus encore."}</CmsText></p>
 
-                <div className="p-6 rounded-xl bg-gradient-to-br from-[#c4a574]/10 to-[#5a7a9f]/10 border border-[#c4a574]/20 mt-6">
+                <div className="p-6 max-md:p-3 rounded-xl bg-gradient-to-br from-[#c4a574]/10 to-[#5a7a9f]/10 border border-[#c4a574]/20 mt-6">
                   <h3 className="text-xl text-white mb-3"><CmsText id="HomePage-text-051" scope={[]}>{"Pourquoi choisir Les Gîtes du Soulor ?"}</CmsText></h3>
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-white/80 text-sm">
                     <li className="flex items-start gap-2">
@@ -332,13 +343,14 @@ export function HomePage() {
 
                 <p className="text-white/70 leading-relaxed text-sm mt-6 text-center"><CmsText id="HomePage-text-058" scope={[]}>{"Que vous planifiez une "}</CmsText><strong className="text-white"><CmsText id="HomePage-text-059" scope={[]}>{"escapade romantique"}</CmsText></strong><CmsText id="HomePage-text-060" scope={[]}>{", un "}</CmsText><strong className="text-white"><CmsText id="HomePage-text-061" scope={[]}>{"séjour bien-être"}</CmsText></strong><CmsText id="HomePage-text-062" scope={[]}>{" ou des "}</CmsText><strong className="text-white"><CmsText id="HomePage-text-063" scope={[]}>{"vacances sportives"}</CmsText></strong><CmsText id="HomePage-text-064" scope={[]}>{", nos gîtes à Arrens-Marsous vous promettent une expérience authentique dans les Pyrénées. Réservez dès maintenant et vivez un séjour inoubliable en montagne !"}</CmsText></p>
               </div>
+              </MobileDisclosure>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-16 relative">
+      <section className="py-16 max-md:py-5 relative">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#2d3843]/30 to-transparent" />
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
@@ -346,19 +358,20 @@ export function HomePage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-12"
+            className="text-center mb-12 max-md:mb-3 max-md:text-left"
           >
             <EditableText
               path="texts.infoSectionTitre"
               value={content.texts?.infoSectionTitre || "Quelques informations pour un séjour serein"}
               as="h2"
-              className="text-white text-3xl"
+              className="text-white text-3xl max-md:text-xl"
               style={{ fontFamily: 'serif' }}
             />
           </motion.div>
 
           {/* Features Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <MobileDisclosure label="Lire les infos sur le séjour">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-md:gap-3 max-w-5xl mx-auto">
             {(content.infoCards || [
               {
                 icon: 'Calendar',
@@ -392,9 +405,9 @@ export function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-br from-[#c4a574]/10 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute inset-0 bg-gradient-to-br from-[#c4a574]/5 via-transparent to-[#5a7a9f]/5 rounded-2xl border border-white/5 group-hover:border-[#c4a574]/30 transition-all duration-300" />
                   
-                  <div className="relative p-6">
+                  <div className="relative p-6 max-md:p-3 max-md:text-left">
                     <motion.div
-                      className="flex justify-center mb-4"
+                      className="flex justify-center mb-4 max-md:hidden"
                       whileHover={{ scale: 1.2, rotate: 360 }}
                       transition={{ duration: 0.5 }}
                     >
@@ -412,7 +425,7 @@ export function HomePage() {
                       path={`infoCards.${index}.description`}
                       value={card.description}
                       as="p"
-                      className="text-white/60 leading-relaxed"
+                      className="text-white/75 md:text-white/60 leading-relaxed max-md:text-sm"
                       multiline
                     />
                   </div>
@@ -420,11 +433,12 @@ export function HomePage() {
               );
             })}
           </div>
+          </MobileDisclosure>
         </div>
       </section>
 
       {/* Second Image Section */}
-      <section className="py-16 pb-16 relative">
+      <section className="py-16 pb-16 max-md:py-5 relative">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -480,25 +494,25 @@ export function HomePage() {
       </section>
 
       {/* Règlement Section */}
-      <section className="py-16 bg-gradient-to-b from-[#3a4a5a] to-[#2d3843] relative overflow-hidden">
+      <section className="py-16 max-md:py-6 bg-gradient-to-b from-[#3a4a5a] to-[#2d3843] relative overflow-hidden">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-12"
+            className="text-center mb-12 max-md:mb-3 max-md:text-left"
           >
             <EditableText
               path="texts.reglementTitre"
               value={content.texts?.reglementTitre || "Règlement des Gîtes"}
               as="h2"
-              className="text-white text-3xl"
+              className="text-white text-3xl max-md:text-xl"
               style={{ fontFamily: 'serif' }}
             />
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-md:gap-2 max-w-4xl mx-auto">
             {/* Âge minimum */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -510,9 +524,9 @@ export function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-br from-[#c4a574]/10 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="absolute inset-0 bg-gradient-to-br from-[#c4a574]/5 via-transparent to-[#5a7a9f]/5 rounded-2xl border border-white/5 group-hover:border-[#c4a574]/30 transition-all duration-300" />
               
-              <div className="relative p-8 text-center">
+              <div className="relative p-8 text-center max-md:p-3 max-md:text-left">
                 <motion.div
-                  className="flex justify-center mb-4"
+                  className="flex justify-center mb-4 max-md:hidden"
                   whileHover={{ scale: 1.2, rotate: 10 }}
                   transition={{ duration: 0.3 }}
                 >
@@ -524,13 +538,13 @@ export function HomePage() {
                   path="texts.ageMinTitre"
                   value={content.texts?.ageMinTitre || "Âge Minimum"}
                   as="h3"
-                  className="text-white text-xl mb-3 group-hover:text-[#c4a574] transition-colors"
+                  className="text-white text-xl mb-3 max-md:text-base max-md:mb-0.5 group-hover:text-[#c4a574] transition-colors"
                 />
                 <EditableText
                   path="texts.ageMinDescription"
                   value={content.texts?.ageMinDescription || "Nos gîtes sont inadaptés pour les enfants de moins de 10 ans. Nous vous remercions de votre compréhension."}
                   as="p"
-                  className="text-white/70 leading-relaxed"
+                  className="text-white/70 leading-relaxed max-md:text-sm"
                   multiline
                 />
               </div>
@@ -547,9 +561,9 @@ export function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-br from-[#c4a574]/10 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="absolute inset-0 bg-gradient-to-br from-[#c4a574]/5 via-transparent to-[#5a7a9f]/5 rounded-2xl border border-white/5 group-hover:border-[#c4a574]/30 transition-all duration-300" />
               
-              <div className="relative p-8 text-center">
+              <div className="relative p-8 text-center max-md:p-3 max-md:text-left">
                 <motion.div
-                  className="flex justify-center mb-4"
+                  className="flex justify-center mb-4 max-md:hidden"
                   whileHover={{ scale: 1.2, rotate: -10 }}
                   transition={{ duration: 0.3 }}
                 >
@@ -561,13 +575,13 @@ export function HomePage() {
                   path="texts.animauxTitre"
                   value={content.texts?.animauxTitre || "Animaux Non Admis"}
                   as="h3"
-                  className="text-white text-xl mb-3 group-hover:text-[#c4a574] transition-colors"
+                  className="text-white text-xl mb-3 max-md:text-base max-md:mb-0.5 group-hover:text-[#c4a574] transition-colors"
                 />
                 <EditableText
                   path="texts.animauxDescription"
                   value={content.texts?.animauxDescription || "Les animaux ne sont pas acceptés dans nos gîtes afin de garantir le confort de tous nos visiteurs."}
                   as="p"
-                  className="text-white/70 leading-relaxed"
+                  className="text-white/70 leading-relaxed max-md:text-sm"
                   multiline
                 />
               </div>

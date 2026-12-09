@@ -100,7 +100,7 @@ export function AgentWidget() {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-[110] sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-4 right-4 z-[110] max-sm:bottom-[max(0.75rem,env(safe-area-inset-bottom))] max-sm:right-3 sm:bottom-6 sm:right-6">
       {open && (
         <section
           className="mb-3 flex h-[min(610px,calc(100dvh-7rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#f6f3ed] shadow-2xl"
@@ -213,7 +213,7 @@ export function AgentWidget() {
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
-        className="ml-auto flex h-14 items-center gap-2 rounded-full bg-[#b18a5d] px-4 text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#9b754c] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
+        className="ml-auto flex h-14 items-center gap-2 rounded-full bg-[#b18a5d] px-4 max-sm:h-11 max-sm:w-11 max-sm:justify-center max-sm:px-0 text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#9b754c] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
         aria-expanded={open}
         aria-label={open ? 'Fermer l’assistant' : 'Ouvrir l’assistant'}
       >
